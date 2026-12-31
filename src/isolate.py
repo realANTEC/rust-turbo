@@ -23,9 +23,14 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def project_root():
+    # Match resolved source paths even when Windows uses a short name for TEMP.
+    return Path.cwd().resolve()
+
+
 @functools.lru_cache(None)
 def module(path):
-    require(path.is_relative_to(Path.cwd()) and path.suffix == ".py", "Outside project")
+    require(path.is_relative_to(project_root()) and path.suffix == ".py", "Outside project")
     source = path.read_bytes().decode("utf-8-sig")
     return source, ast.parse(source).body
 
@@ -63,7 +68,7 @@ def lookup(path, name, seen=()):
         elif isinstance(node, ast.ImportFrom):
             for alias in node.names:
                 if (alias.asname or alias.name) == name:
-                    base = path.parents[node.level - 1] if node.level else Path.cwd()
+                    base = path.parents[node.level - 1] if node.level else project_root()
                     target = base.joinpath(*(node.module or "").split("."))
                     target = target / "__init__.py" if target.is_dir() else target.with_suffix(".py")
                     require(target.is_file(), "External dependency " + name)
@@ -204,7 +209,7 @@ def extract(path, owner, original, emit):
     key = (path, owner.name + "." + original.name if owner else original.name)
     transform = Lower(path, owner, receiver, helpers, (key,))
     transform.lower(fn)
-    identity = f"{path.relative_to(Path.cwd()).as_posix()}:{original.lineno}:{original.name}"
+    identity = f"{path.relative_to(project_root()).as_posix()}:{original.lineno}:{original.name}"
     symbol = "turbo_" + original.name.strip("_") + "_" + hashlib.sha256(identity.encode()).hexdigest()[:10]
     require(symbol.isascii() and not Path(symbol + ".py").exists(), "Module name unavailable")
     fn.name = symbol
@@ -225,7 +230,7 @@ def extract(path, owner, original, emit):
     body = original.body[1:] if ast.get_docstring(original) is not None else original.body
     require(body and body[0].lineno > original.lineno, "Single-line or empty definition")
     result = {"symbol": symbol, "fields": list(transform.fields),
-              "helpers": [f"{p.relative_to(Path.cwd()).as_posix()}::{n}" for p, n in helpers]}
+              "helpers": [f"{p.relative_to(project_root()).as_posix()}::{n}" for p, n in helpers]}
     if emit:
         lines = module(path)[0].splitlines(keepends=True)
         offset = body[0].lineno - 1

@@ -5,6 +5,7 @@ import runpy
 import sys
 import tempfile
 import types
+from unittest.mock import patch
 
 analyze = runpy.run_path("src/isolate.py")["analyze"]
 start = Path.cwd()
@@ -61,7 +62,9 @@ CACHE = {}
             return analyze(str(path), line, name, True)
 
         def load(name):
-            info = extract(name)["bridge"]
+            result = extract(name)
+            assert "bridge" in result, result
+            info = result["bridge"]
             symbol = info["symbol"]
             mod = sys.modules[symbol] = types.ModuleType(symbol)
             exec(info["source"], mod.__dict__)
@@ -69,7 +72,12 @@ CACHE = {}
             exec(info["replacement"], wrapper)
             return wrapper, info
 
+        # Model a working directory alias, such as a Windows short temp path.
+        with patch.object(Path, "cwd", return_value=Path.cwd() / "pkg" / ".."):
+            _, aliased = load("render")
         app, info = load("render")
+        assert aliased == info
+        assert analyze(str(start / "src" / "isolate.py"), 1, "render", True)["reason"] == "Outside project"
         assert info["fields"] == ["mark"]
         assert set(info["helpers"]) == {"pkg/util.py::tag", "pkg/util.py::trim", "pkg/app.py::Formatter.helper"}
         instance = app["Formatter"]("!")
