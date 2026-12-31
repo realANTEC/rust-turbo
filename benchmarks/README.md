@@ -2,6 +2,47 @@
 
 These drivers exercise real library code with synthetic data. They check the imported package location and print a deterministic checksum. The small `check.py` scripts cover representative behaviors. They do not replace the packages' full test suites.
 
+## Milestone 2 pip installation
+
+We installed the [Windows x64 wheel](https://github.com/realANTEC/rust-turbo/releases/tag/v1.0.0-rc.2) into a clean virtual environment with a space in its path. The benchmarks invoked its installed `Scripts/turbo.exe` entry point. The CLI reported `1.0.0-rc.2` and pip installed `1.0.0rc2`. The [offline installation check](milestone2-smoke.json) covers the wheel digest, CLI, alias, module entry point, prepared demo, rejection of the incorrect example and removal of the package.
+
+Workloads used the original Python 3.12.5 interpreter because the registered executable path is part of each existing scalar cache key. Rust Anything 6.5.0 and Git were installed separately. The cache-only trials used the same synthetic inputs and package versions as [Phase 15](#phase-15-windows-release-candidate). Timings compare selected jobs with their own Python baselines. They exclude installation, port generation and optimization time. These trials do not isolate the overhead of pip's launcher.
+
+| Workload | Selected | Speedup vs Python |
+| --- | --- | ---: |
+| mdurl URL encoding | Scalar | 3.90× |
+| Mistune HTML blocks | Pipeline | 2.29× |
+| Mistune Markdown parser | Python | — |
+| XlsxWriter short labels | Scalar | 1.97× |
+| mdurl and XlsxWriter link widths | Two scalar ports | 3.77× |
+| XlsxWriter catalog | Batch | 18.99× |
+| Double encoding and width | Two scalar ports | 3.88× |
+| Two columns and a URL checksum | URL pipeline and scalar widths | 11.31× |
+
+The catalog batch processed 80,000 descriptions in 20 calls. The link-width and double-encoding pipelines saved 1.71% and 0.76% over their respective scalar selections, below the 5% threshold. Both passed that threshold narrowly in Phase 15. The full Markdown parser stayed on Python.
+
+Every exported workload passed its project checks and matched the Python output and the Phase 15 checksum. See the [release summary](milestone2-summary.json), [six original workloads](milestone2-suite.json) and [two advanced workloads](milestone2-advanced.json). The [recovery tests](milestone2-recovery.json) verified 30 relocated snapshots, refused seven altered libraries and recovered all eight truncated reports. All 16 recovered exports passed their checks and matched Python.
+
+After publication, we installed the checksum-pinned GitHub URL in a second fresh environment with pip's cache disabled. The dependency check and `turbo doctor --mode demo` passed. The bundled demo matched Python and won all five timing pairs. Its prepared Rust implementation is separate from the eight workloads.
+
+### Reproduce the pip checks
+
+Use [the same inputs and trusted caches as Phase 15](#reproduce-the-release-checks). Set `$wheel` to the downloaded file's absolute path and `$digest` to the expected SHA-256 from the [installation guide](../INSTALL.md). From the Rust Turbo checkout, run the following with the original Python interpreter and a fresh output directory outside Git. The verification step executes the wheel.
+
+```powershell
+$out = '../pip-trials'
+python -B scripts/verify_wheel.py $wheel --work-dir . --sha256 $digest --output pip-smoke.json
+python -m venv "$out/pip environment"
+& "$out/pip environment/Scripts/python.exe" -m pip install --no-index $wheel
+$cli = "$out/pip environment/Scripts/turbo.exe"
+```
+
+Run the Phase 15 commands from `& $cli doctor` through `benchmarks/reliability.py` with these paths. For the release check use
+
+```powershell
+python -B benchmarks/check_release.py $out pip-smoke.json --reference phase15
+```
+
 ## Phase 15 Windows release candidate
 
 The Windows x64 ZIP for Rust Turbo 1.0.0-rc.1 was extracted and used for all eight runs on Python 3.12.5 with Rust Anything 6.5.0. The drivers exercised mdurl 0.1.2, Mistune 3.2.1 and XlsxWriter 3.2.9. Every export passed its project checks and produced the original Python output. All eight outputs also matched the Phase 14 checksums.

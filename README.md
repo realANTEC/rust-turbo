@@ -2,7 +2,7 @@
 
 Rust Turbo profiles a Python job, tries Rust implementations of its hottest functions, and keeps a change only when the output matches and the whole job runs faster. It works on a copy and can export the selected project to a fresh directory.
 
-**Windows x64 preview · 1.0.0-rc.2** · [Installation](INSTALL.md) · [CLI guide](CLI.md) · [Benchmark results](benchmarks/README.md#phase-15-windows-release-candidate) · [Release notes](RELEASE-NOTES.md)
+**Windows x64 preview · 1.0.0-rc.2** · [Installation](INSTALL.md) · [CLI guide](CLI.md) · [Benchmark results](benchmarks/README.md#milestone-2-pip-installation) · [Release notes](RELEASE-NOTES.md)
 
 ## Install with pip
 
@@ -47,9 +47,9 @@ For a trusted existing cache, replace `--agent codex` with `--cache-only --cache
 
 ## What we measured
 
-Seven of eight package workloads ran faster in a Windows x64 preview test. Selected speedups ranged from 2.00× for XlsxWriter short labels to 19.44× for long catalog descriptions. The full Mistune Markdown parser stayed on Python. All eight exports matched Python on the tested inputs.
+We tested the pip-installed CLI on Windows x64. Seven of eight package workloads ran faster. Selected speedups ranged from 1.97× for XlsxWriter short labels to 18.99× for long catalog descriptions. The full Mistune Markdown parser stayed on Python. All eight exports matched Python on the tested inputs.
 
-These [measurements](benchmarks/README.md#phase-15-windows-release-candidate) used synthetic data, real Python packages and previously built ports. They exclude optimization time. Check your own inputs and tests before relying on a generated implementation.
+These [measurements](benchmarks/README.md#milestone-2-pip-installation) used synthetic data, real Python packages and previously built ports. They exclude optimization time. Check your own inputs and tests before relying on a generated implementation.
 
 ## Project resources
 

@@ -1,0 +1,53 @@
+{
+  "archive": "rust_turbo-1.0.0rc2-py3-none-win_amd64.whl",
+  "version": "1.0.0-rc.2",
+  "pip_version": "1.0.0rc2",
+  "sha256": "a6d0810fdf8425efc9d48c85b6033b5189a0717380453c7a37ffa3efde3f6185",
+  "target": "x86_64-pc-windows-msvc",
+  "files": 16,
+  "python": "Python 3.12.5",
+  "incorrect": {
+    "decision": "reject",
+    "reason": "candidate test failed (exit code: 1)",
+    "rounds": []
+  },
+  "demo": {
+    "decision": "accept",
+    "reason": "output matched and the candidate met both performance thresholds",
+    "rounds": [
+      {
+        "pairs": [
+          {
+            "baseline_ns": 646008400,
+            "candidate_ns": 83240200
+          },
+          {
+            "baseline_ns": 630786300,
+            "candidate_ns": 85551200
+          },
+          {
+            "baseline_ns": 641278300,
+            "candidate_ns": 83994500
+          },
+          {
+            "baseline_ns": 630871200,
+            "candidate_ns": 80919900
+          },
+          {
+            "baseline_ns": 665819400,
+            "candidate_ns": 81786300
+          }
+        ],
+        "baseline_median_ns": 641278300,
+        "candidate_median_ns": 83240200,
+        "baseline_mad_percent": 1.6228679498433052,
+        "wins": 5,
+        "speedup": 7.7039495339991975,
+        "saving_percent": 87.01964498097003
+      }
+    ]
+  },
+  "offline_install": true,
+  "pip_check": true,
+  "uninstall": true
+}

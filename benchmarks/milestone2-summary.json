@@ -1,0 +1,74 @@
+{
+  "archive": "rust_turbo-1.0.0rc2-py3-none-win_amd64.whl",
+  "sha256": "a6d0810fdf8425efc9d48c85b6033b5189a0717380453c7a37ffa3efde3f6185",
+  "target": "x86_64-pc-windows-msvc",
+  "version": "1.0.0-rc.2",
+  "python": "Python 3.12.5",
+  "reference": "phase15",
+  "workloads": {
+    "mdurl": {
+      "selection": "scalar",
+      "speedup": 3.898137059071848,
+      "prior_speedup": 3.931048318486359,
+      "output": "1885449660",
+      "snapshots": 4,
+      "fallback": "baseline"
+    },
+    "mistune": {
+      "selection": "pipeline",
+      "speedup": 2.2886021409356267,
+      "prior_speedup": 2.330101749278433,
+      "output": "2938567765",
+      "snapshots": 4,
+      "fallback": "batch-trial"
+    },
+    "labels": {
+      "selection": "scalar",
+      "speedup": 1.9671781468702654,
+      "prior_speedup": 2.0000875290773332,
+      "output": "70000 784 2640173691",
+      "snapshots": 4,
+      "fallback": "baseline"
+    },
+    "link-widths": {
+      "selection": "scalar",
+      "speedup": 3.7699122598828545,
+      "prior_speedup": 4.00211978155776,
+      "output": "57781770",
+      "snapshots": 4,
+      "fallback": "trial-01"
+    },
+    "markdown": {
+      "selection": "python",
+      "speedup": null,
+      "prior_speedup": null,
+      "output": "1408830446",
+      "snapshots": 1,
+      "fallback": "baseline"
+    },
+    "catalog": {
+      "selection": "batch",
+      "speedup": 18.989476504536412,
+      "prior_speedup": 19.442748787284057,
+      "output": "80000 12844 1951749523",
+      "snapshots": 3,
+      "fallback": "trial-01"
+    },
+    "deep": {
+      "selection": "scalar",
+      "speedup": 3.8838022014402314,
+      "prior_speedup": 4.032531505432575,
+      "output": "26596737",
+      "snapshots": 4,
+      "fallback": "trial-01"
+    },
+    "multi": {
+      "selection": "pipeline",
+      "speedup": 11.30722218886293,
+      "prior_speedup": 11.440573189999128,
+      "output": "782128573 3124979887",
+      "snapshots": 6,
+      "fallback": "trial-02"
+    }
+  }
+}
