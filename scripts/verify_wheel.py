@@ -14,8 +14,17 @@ import sys
 import tempfile
 import zipfile
 
-from bundle import DLL, SOURCE, TARGET
+from bundle import SOURCE, native_platform
 from verify_release import require, smoke
+
+
+def platform_matches(tag, target):
+    arch = target.split("-")[0]
+    if target.endswith("-apple-darwin"):
+        return tag == "macosx_11_0_" + ("arm64" if arch == "aarch64" else arch)
+    if target.endswith("-linux-gnu"):
+        return bool(re.fullmatch(r"manylinux_2_[0-9]+_" + arch, tag))
+    return tag == "win_amd64"
 
 
 def inspect_wheel(path, expected=None):
@@ -23,20 +32,24 @@ def inspect_wheel(path, expected=None):
     digest = hashlib.sha256(raw).hexdigest()
     if expected:
         require(digest == expected.lower(), "Trusted SHA-256 mismatch")
-    match = re.fullmatch(r"rust_turbo-(\d+\.\d+\.\d+(?:rc\d+)?)-py3-none-win_amd64\.whl", path.name)
-    require(match, "Expected a Rust Turbo Windows x64 wheel")
+    target, executable, library = native_platform()
+    match = re.fullmatch(r"rust_turbo-(\d+\.\d+\.\d+(?:rc\d+)?)-py3-none-([a-z0-9_]+)\.whl", path.name)
+    require(match and platform_matches(match[2], target), f"Expected a native wheel for {target}")
     version = match[1]
     cargo_version = re.sub(r"rc(\d+)$", r"-rc.\1", version)
     info = f"rust_turbo-{version}.dist-info/"
     files = {"rust_turbo/__main__.py", "rust_turbo/__init__.py"}
     files.update(info + name for name in ("WHEEL", "METADATA", "entry_points.txt", "RECORD",
                                          "licenses/LICENSE-MIT", "licenses/LICENSE-APACHE"))
-    native = {"turbo.exe", DLL, "THIRD-PARTY-NOTICES.txt"}
+    native = {executable, library, "THIRD-PARTY-NOTICES.txt"}
     native.update(name for name in SOURCE if name.startswith("examples/scoring/"))
     files.update("rust_turbo/bin/" + name for name in native)
     with zipfile.ZipFile(io.BytesIO(raw)) as wheel:
         require(set(wheel.namelist()) == files and len(wheel.namelist()) == len(files),
                 "Unexpected, missing or duplicated wheel entries")
+        if os.name != "nt":
+            mode = wheel.getinfo("rust_turbo/bin/turbo").external_attr >> 16
+            require(mode & 0o111, "Missing Unix executable bit")
         record = info + "RECORD"
         rows = list(csv.reader(io.StringIO(wheel.read(record).decode())))
         require(len(rows) == len(files) and {row[0] for row in rows} == files, "Incomplete RECORD")
@@ -53,10 +66,10 @@ def inspect_wheel(path, expected=None):
                 and metadata["License-Expression"] == "MIT OR Apache-2.0" and not metadata["Requires-Dist"],
                 "Unexpected package metadata")
         tags = BytesParser().parsebytes(wheel.read(info + "WHEEL"))
-        require(tags["Tag"] == "py3-none-win_amd64" and tags["Root-Is-Purelib"] == "false",
+        require(tags.get_all("Tag") == ["py3-none-" + match[2]] and tags["Root-Is-Purelib"] == "false",
                 "Wrong wheel platform")
     return {"archive": path.name, "version": cargo_version, "pip_version": version,
-            "sha256": digest, "target": TARGET, "files": len(files)}
+            "sha256": digest, "target": target, "files": len(files)}
 
 
 def verify(path, report, root):
@@ -72,18 +85,21 @@ def verify(path, report, root):
 
     prefix = root / "test environment"
     run(sys.executable, "-I", "-m", "venv", prefix)
-    scripts = prefix / "Scripts"
-    python = scripts / "python.exe"
+    scripts = prefix / ("Scripts" if os.name == "nt" else "bin")
+    suffix = ".exe" if os.name == "nt" else ""
+    python = scripts / ("python" + suffix)
     pip = (python, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check")
     run(*pip, "install", "--no-index", path)
     run(*pip, "check")
     version = "turbo " + report["version"]
     require(run(python, "-I", "-m", "rust_turbo", "--version") == version, "Module failed")
-    require(run(scripts / "rust-turbo.exe", "--version") == version, "Alias failed")
+    require(run(scripts / ("rust-turbo" + suffix), "--version") == version, "Alias failed")
+    package = Path(run(python, "-I", "-c", "import rust_turbo; print(rust_turbo.__file__)")).parent
+    require(prefix in package.parents, "Imported package outside the test environment")
     report.update(smoke(scripts, report["version"], pip_installed=True))
     run(*pip, "uninstall", "-y", "rust-turbo")
-    require(not any((scripts / n).exists() for n in ("turbo.exe", "rust-turbo.exe"))
-            and not (prefix / "Lib/site-packages/rust_turbo/bin/turbo.exe").exists(),
+    require(not any((scripts / (n + suffix)).exists() for n in ("turbo", "rust-turbo"))
+            and not (package / "bin" / ("turbo" + suffix)).exists(),
             "pip left installed executables behind")
     report.update(offline_install=True, pip_check=True, uninstall=True)
 

@@ -2,9 +2,10 @@
 
 Profile Python workloads, try Rust optimizations and keep verified speedups.
 
-The Windows x64 wheel includes the Rust CLI, a compiled scoring demo and dependency notices. It has no Python runtime dependencies. Try it with 64-bit Python 3.9 or newer.
+The wheels include the Rust CLI, a compiled scoring demo and dependency notices. Try the preview with 64-bit Python 3.9+ on Windows x64, macOS 11+ (Intel or Apple silicon), or Linux with glibc 2.35+ (x86-64 or ARM64). The demo has no Python runtime dependencies.
 
-```powershell
+```sh
+python -m pip install --pre rust-turbo
 turbo doctor --mode demo
 turbo demo
 ```

@@ -48,11 +48,12 @@ def inspect_archive(archive, expected=None):
 def smoke(folder, version, *, pip_installed=False):
     # Exercise the same setup as a user without Git, Rust, the engine or Codex on PATH.
     env = os.environ.copy()
-    system = Path(os.environ["SystemRoot"]) / "System32"
-    env["PATH"] = str(system) if pip_installed else os.pathsep.join([str(Path(sys.executable).parent), str(system)])
+    system = str(Path(os.environ["SystemRoot"]) / "System32") if os.name == "nt" else ""
+    env["PATH"] = system if pip_installed else os.pathsep.join([str(Path(sys.executable).parent), system])
+    cli = folder / ("turbo.exe" if os.name == "nt" else "turbo")
 
     def run(*args, codes=(0,)):
-        result = subprocess.run([folder / "turbo.exe", *args], cwd=folder.parent,
+        result = subprocess.run([cli, *args], cwd=folder.parent,
                                 env=env, capture_output=True, timeout=120, text=True, encoding="utf-8")
         require(result.returncode in codes, f"Failed {args} (exit {result.returncode}): {result.stderr or result.stdout}")
         return result

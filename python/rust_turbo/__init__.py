@@ -6,9 +6,9 @@ import sys
 
 
 def main():
-    binary = Path(__file__).resolve().parent / "bin" / "turbo.exe"
+    binary = Path(__file__).resolve().parent / "bin" / ("turbo.exe" if os.name == "nt" else "turbo")
     if not binary.is_file():
-        print("Rust Turbo executable missing. Reinstall the Windows x64 wheel.", file=sys.stderr)
+        print("Rust Turbo executable missing. Reinstall the rust-turbo wheel.", file=sys.stderr)
         return 1
     # Resolve bare 'python' inside the installing environment even without activation.
     env = os.environ.copy()
