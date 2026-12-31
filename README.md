@@ -6,9 +6,11 @@ Rust Turbo profiles a Python job, tries Rust implementations of its hottest func
 
 ## Try the demo
 
-From a source checkout, use 64-bit Python 3 and a recent stable Rust toolchain with a linker. Run these commands at the repository root. They build the CLI and a small native scoring library. No Codex account or Rust Anything installation is needed.
+To build from source, use Git, 64-bit Python 3 and a recent stable Rust toolchain with a linker. If you already have a checkout, start at its root and skip the first two commands. They build the CLI and a small native scoring library. No Codex account or Rust Anything installation is needed.
 
 ```sh
+git clone https://github.com/realANTEC/rust-turbo.git
+cd rust-turbo
 cargo build --locked --release --workspace
 cargo run --locked --release --bin turbo -- demo --project examples/scoring
 ```
@@ -57,6 +59,7 @@ These [measurements](benchmarks/README.md#phase-15-windows-release-candidate) us
 
 ## Project resources
 
+- [Report a bug or request a feature](https://github.com/realANTEC/rust-turbo/issues/new/choose)
 - [Contributing and running tests](CONTRIBUTING.md)
 - [Security and private reporting](SECURITY.md)
 - [Third-party components](THIRD-PARTY.md)

@@ -4,7 +4,7 @@ about: Report an installation, correctness or performance problem
 title: ""
 ---
 
-For sensitive failures, follow [SECURITY.md](../../SECURITY.md) and avoid sharing details here.
+For sensitive failures, follow [SECURITY.md](https://github.com/realANTEC/rust-turbo/security/policy) and avoid sharing details here.
 
 ### Expected and actual behavior
 
