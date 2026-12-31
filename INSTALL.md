@@ -1,11 +1,35 @@
 # Install Rust Turbo
 
+## Windows x64 pip installation
+
+Start with 64-bit Windows Python 3.9 or newer and pip. The wheel contains the native CLI and a prepared Rust demo. There are no Python runtime dependencies. The example below creates an isolated installation without requiring activation, administrative access or a change to PATH.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "https://github.com/realANTEC/rust-turbo/releases/download/v1.0.0-rc.2/rust_turbo-1.0.0rc2-py3-none-win_amd64.whl#sha256=a6d0810fdf8425efc9d48c85b6033b5189a0717380453c7a37ffa3efde3f6185"
+.\.venv\Scripts\turbo.exe doctor --mode demo
+.\.venv\Scripts\turbo.exe demo
+```
+
+If an environment is already active, use `python -m pip install` with the same URL and run `turbo demo`. The URL pins the tested GitHub artifact by checksum. The wheel version `1.0.0rc2` corresponds to `turbo --version` reporting `1.0.0-rc.2`. This preview uses GitHub Releases. Installing by name from the public package index is not part of this release.
+
+- For offline use, download [the wheel](https://github.com/realANTEC/rust-turbo/releases/tag/v1.0.0-rc.2), verify its SHA-256 against the value above and run `python -m pip install --no-index .\rust_turbo-1.0.0rc2-py3-none-win_amd64.whl` from its directory.
+- If another application uses `turbo`, use a dedicated virtual environment. Both `rust-turbo` and `python -m rust_turbo` run the same CLI. A bare `python` inside a Turbo command uses the installing interpreter's directory first. Pass the full interpreter path when reusing native caches built in another environment.
+- An unsupported wheel error usually means the interpreter targets another platform or architecture. Check with `python -c "import sysconfig; print(sysconfig.get_platform())"`. This wheel requires `win-amd64`. For other platforms, see [the Cargo instructions](#from-a-checkout).
+- To update, use `python -m pip install --upgrade` with the new trusted wheel URL. To remove, use `python -m pip uninstall rust-turbo` in the same environment. Your own projects, exports and caches remain on disk.
+
+### Beyond the demo
+
+Use `turbo doctor --mode plan` to check Python, Git and Rust Anything 6.5.0. With Cargo and the platform build tools installed, run `cargo install rust-anything --version 6.5.0 --locked` if you need the engine. The wheel does not install external tools or sign in to Codex.
+
+From your own trusted Python project directory, preview a deterministic driver with `turbo plan -- python bench.py`. Use `turbo doctor --mode cache-only` before reusing local ports or `turbo doctor` before live generation. The latter checks the compiler, Codex CLI and sign-in too. See [tools by command](#tools-by-command). The additional vowels and pipeline examples are in the source repository and portable ZIP.
+
 ## Windows x64 portable archive
 
 Use a trusted copy of the archive. Compare its SHA-256 with the digest from the release owner before running any files. A checksum delivered beside the ZIP alone cannot authenticate its publisher. This preview is unsigned.
 
 ```powershell
-$name = 'rust-turbo-1.0.0-rc.1-windows-x64'
+$name = 'rust-turbo-1.0.0-rc.2-windows-x64'
 Get-FileHash "$name.zip" -Algorithm SHA256
 Get-Content "$name.zip.sha256"
 Expand-Archive "$name.zip" -DestinationPath .\preview
@@ -21,7 +45,9 @@ Choose `doctor --mode plan`, `--mode cache-only` or `--mode local` before the co
 
 ## From a checkout
 
-Install a recent stable Rust toolchain with Cargo and the platform linker. From the Rust Turbo project folder, install the binary on your Cargo PATH.
+Install a recent stable Rust toolchain with Cargo and the platform linker. On Windows x64, `python -m pip install .` from the project root builds a wheel locally using Hatchling and the MSVC Rust toolchain. This route can download build dependencies. To build the CLI directly with Cargo, follow the steps below.
+
+From the Rust Turbo project folder, install the binary on your Cargo PATH.
 
 ```sh
 cargo install --locked --path .

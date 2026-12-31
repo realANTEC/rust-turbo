@@ -2,35 +2,29 @@
 
 Rust Turbo profiles a Python job, tries Rust implementations of its hottest functions, and keeps a change only when the output matches and the whole job runs faster. It works on a copy and can export the selected project to a fresh directory.
 
-**Windows x64 preview · 1.0.0-rc.1** · [Installation](INSTALL.md) · [CLI guide](CLI.md) · [Benchmark results](benchmarks/README.md#phase-15-windows-release-candidate) · [Release notes](RELEASE-NOTES.md)
+**Windows x64 preview · 1.0.0-rc.2** · [Installation](INSTALL.md) · [CLI guide](CLI.md) · [Benchmark results](benchmarks/README.md#phase-15-windows-release-candidate) · [Release notes](RELEASE-NOTES.md)
 
-## Try the demo
+## Install with pip
 
-To build from source, use Git, 64-bit Python 3 and a recent stable Rust toolchain with a linker. If you already have a checkout, start at its root and skip the first two commands. They build the CLI and a small native scoring library. No Codex account or Rust Anything installation is needed.
+Use 64-bit Python 3.9 or newer on Windows x64. The [GitHub prerelease](https://github.com/realANTEC/rust-turbo/releases/tag/v1.0.0-rc.2) includes the CLI and a compiled demo. Neither Rust nor Codex is needed to try it.
+
+```powershell
+python -m pip install "https://github.com/realANTEC/rust-turbo/releases/download/v1.0.0-rc.2/rust_turbo-1.0.0rc2-py3-none-win_amd64.whl#sha256=a6d0810fdf8425efc9d48c85b6033b5189a0717380453c7a37ffa3efde3f6185"
+turbo doctor --mode demo
+turbo demo
+```
+
+If `turbo` is already in use or the Python scripts directory is missing from PATH, run `python -m rust_turbo demo`. The wheel also installs the `rust-turbo` alias. The package is distributed through GitHub. Use the full URL above for this preview.
+
+The demo compares Python and Rust on six million records. Try `turbo demo --incorrect` to see a wrong answer rejected before timing (exit 3). See [installation](INSTALL.md) for virtual environments, source builds and the portable ZIP.
+
+## Find a candidate
+
+Install Git and [Rust Anything](https://github.com/erkamyaman/rust-anything) 6.5.0 for discovery. With the CLI installed, profile the text-processing example in this repository. This executes the workload locally without a model call.
 
 ```sh
 git clone https://github.com/realANTEC/rust-turbo.git
 cd rust-turbo
-cargo build --locked --release --workspace
-cargo run --locked --release --bin turbo -- demo --project examples/scoring
-```
-
-If you have the Windows ZIP, [verify it](INSTALL.md#windows-x64-portable-archive) and extract the whole directory. With 64-bit Python on PATH, run these commands from the extracted folder.
-
-```powershell
-.\turbo.exe doctor --mode demo
-.\turbo.exe demo
-.\turbo.exe demo --incorrect
-```
-
-The demo compares two implementations on six million records. The last command deliberately returns exit code 3 to show how a wrong answer is rejected before timing.
-
-## Find a candidate
-
-Install Git and [Rust Anything](https://github.com/erkamyaman/rust-anything) 6.5.0 for discovery. From a clean checkout, install the CLI and profile the bundled text-processing example. This executes the workload locally without a model call.
-
-```sh
-cargo install --locked --path .
 turbo doctor --mode plan
 turbo plan --project examples/pipeline -- python bench.py
 ```

@@ -1,6 +1,8 @@
 use crate::engine;
 use anyhow::Result;
 use clap::{Args, ValueEnum};
+use serde::Serialize;
+use std::process::ExitCode;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 enum Mode {
@@ -10,8 +12,6 @@ enum Mode {
     Local,
     Codex,
 }
-use serde::Serialize;
-use std::process::ExitCode;
 
 #[derive(Args)]
 pub struct Options {
@@ -51,13 +51,16 @@ impl Options {
                 "Install 64-bit Python 3 or supply --python PATH.",
             ),
             ("git", "Install Git and add it to PATH."),
-            ("rustc", "Install the stable Rust toolchain."),
+            (
+                "rustc",
+                "Install stable Rust with the platform linker. On Windows use MSVC and the C++ build tools.",
+            ),
             ("cargo", "Install Cargo with the Rust toolchain."),
             ("rustfmt", "Run rustup component add rustfmt."),
             ("cargo-clippy", "Run rustup component add clippy."),
             (
                 "rust-anything",
-                "Install rust-anything 6.5.0 from the sibling checkout.",
+                "Run cargo install rust-anything --version 6.5.0 --locked and add Cargo's bin directory to PATH.",
             ),
             (
                 "codex",

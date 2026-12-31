@@ -43,14 +43,27 @@ def notices(packages):
     return inventory, "\n\n".join(texts).encode()
 
 
-def build(destination):
+def windows_payload():
+    """Compile once with the same locked inputs for the ZIP and pip wheel."""
+    root = Path(__file__).resolve().parents[1]
+    try:
+        host = subprocess.check_output(["rustc", "-vV"], text=True).splitlines()
+    except FileNotFoundError as error:
+        raise RuntimeError("Source builds require Rust and MSVC. Install the Windows wheel to skip compilation.") from error
+    if f"host: {TARGET}" not in host:
+        raise RuntimeError(f"Windows packaging requires the {TARGET} Rust host.")
+    flags = [f"--remap-path-prefix={root}=/rust-turbo",
+             f"--remap-path-prefix={Path.home()}=/build"]
+    if os.environ.get("CARGO_HOME"):
+        flags.append(f"--remap-path-prefix={os.environ['CARGO_HOME']}=/cargo")
+    env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS="\x1f".join(flags))
+    subprocess.run(["cargo", "build", "--locked", "--release", "--workspace", "--target", TARGET],
+                   cwd=root, env=env, check=True)
     meta = json.loads(subprocess.check_output([
         "cargo", "metadata", "--locked", "--format-version", "1", "--filter-platform", TARGET
-    ]))
-    root = Path(meta["workspace_root"])
+    ], cwd=root, env=env))
     release = Path(meta["target_directory"]) / TARGET / "release"
     version = next(p["version"] for p in meta["packages"] if p["name"] == "rust-turbo")
-    name = f"rust-turbo-{version}-windows-x64"
     payload = {path: (root / path).read_bytes() for path in SOURCE}
     for path in ("turbo.exe", DLL):
         binary = (release / Path(path).name).read_bytes()
@@ -63,6 +76,12 @@ def build(destination):
     manifest = {"version": version, "target": TARGET, "dependencies": dependencies,
                 "files": {k: fingerprint(v) for k, v in payload.items()}}
     payload["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    return version, payload
+
+
+def build(destination):
+    version, payload = windows_payload()
+    name = f"rust-turbo-{version}-windows-x64"
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination) as staging:
         archive = Path(staging) / (name + ".zip")

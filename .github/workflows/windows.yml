@@ -28,3 +28,11 @@ jobs:
       - name: Test and verify portable ZIP
         shell: pwsh
         run: ./scripts/release-windows.ps1
+      - name: Build pip wheel and test an offline installation
+        shell: pwsh
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          if ($LASTEXITCODE) { throw 'Wheel build failed.' }
+          $wheels = @(Get-ChildItem dist -Filter *.whl)
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one wheel.' }
+          python -B scripts/verify_wheel.py $wheels[0].FullName

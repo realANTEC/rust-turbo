@@ -2,7 +2,7 @@
 
 ## Locked Rust dependencies
 
-The 1.0.0-rc.1 [lockfile](Cargo.lock) resolves 39 third-party packages across targets. The Windows x64 MSVC package includes notices for 38 dependencies. The Unix-only dependency `libc` is excluded from that build. These counts include build tools and transitive dependencies.
+The 1.0.0-rc.2 [lockfile](Cargo.lock) resolves 39 third-party packages across targets. The Windows x64 MSVC package includes notices for 38 dependencies. The Unix-only dependency `libc` is excluded from that build. These counts include build tools and transitive dependencies.
 
 | License expression reported by Cargo | Packages across targets |
 | --- | ---: |
@@ -10,6 +10,8 @@ The 1.0.0-rc.1 [lockfile](Cargo.lock) resolves 39 third-party packages across ta
 | MIT | 2 |
 | Unlicense OR MIT | 1 |
 | (MIT OR Apache-2.0) AND Unicode-3.0 | 1 |
+
+The pip wheel uses Hatchling at build time and ships the native dependency notices at `rust_turbo/bin/THIRD-PARTY-NOTICES.txt`. It carries both project licenses under `.dist-info/licenses/` and has no Python runtime dependencies.
 
 The [packager](scripts/bundle.py) reads the target-specific dependency metadata and includes package names, versions and license expressions in `manifest.json`. It collects the upstream license and notice files in `THIRD-PARTY-NOTICES.txt`, including the Unicode terms from `unicode-ident`. These files concern dependencies. They do not grant rights to Rust Turbo itself.
 

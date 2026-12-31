@@ -15,7 +15,14 @@ cargo test --locked --workspace
 python -B -m unittest discover -s scripts
 ```
 
-To exercise the complete Windows package, run `./scripts/release-windows.ps1` in PowerShell. The [installation guide](INSTALL.md) lists the tools for each workflow. Keep work on a branch. The planner expects its chosen project subdirectory to be clean, including untracked files.
+To exercise the Windows ZIP, run `./scripts/release-windows.ps1` in PowerShell. For pip packaging, build and verify a local wheel in a fresh directory.
+
+```powershell
+python -m pip wheel --no-deps --wheel-dir target/pip-check .
+python -B scripts/verify_wheel.py (Get-Item target/pip-check/*.whl).FullName
+```
+
+The wheel requires Windows x64 and a stable MSVC Rust toolchain to build. The verifier makes a new virtual environment, installs offline, exercises all three launchers and both demo outcomes, then removes the package. If the system temp folder cannot run pip launchers, pass `--work-dir target`. Never test an untrusted wheel. The [installation guide](INSTALL.md) lists the tools for each workflow. Keep work on a branch. The planner expects its chosen project subdirectory to be clean, including untracked files.
 
 ## What to test
 

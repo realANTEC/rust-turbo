@@ -15,8 +15,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def collect(root, smoke):
-    previous = {**read(HERE / "phase14-suite.json"), **read(HERE / "phase14-advanced.json")}
+def collect(root, smoke, reference="phase14"):
+    previous = {**read(HERE / f"{reference}-suite.json"), **read(HERE / f"{reference}-advanced.json")}
     recovery = read(root / "recovery.json")
     restored = {job["job"]: job for job in recovery}
     standard = read(root / "auto-results.json")
@@ -25,6 +25,7 @@ def collect(root, smoke):
     require(not standard.keys() & advanced.keys() and len(restored) == len(recovery)
             and restored.keys() == results.keys() == previous.keys(), "Unexpected workload set")
     summary = {k: smoke[k] for k in ("archive", "sha256", "target", "version", "python")}
+    summary["reference"] = reference
     jobs = summary["workloads"] = {}
     for name, job in results.items():
         run = (root / "advanced" if name in advanced else root) / name
@@ -57,6 +58,7 @@ def collect(root, smoke):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Directory with original, advanced and recovery results")
-    parser.add_argument("smoke", type=Path, help="JSON from scripts/verify_release.py")
+    parser.add_argument("smoke", type=Path, help="JSON from verify_release.py or verify_wheel.py")
+    parser.add_argument("--reference", choices=("phase14", "phase15"), default="phase14")
     args = parser.parse_args()
-    print(json.dumps(collect(args.root, read(args.smoke)), indent=2))
+    print(json.dumps(collect(args.root, read(args.smoke), args.reference), indent=2))

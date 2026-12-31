@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -22,9 +23,13 @@ def run(args, name, source, driver):
             seed(args.phase8 / ("descriptions" if name == "catalog" else name))
         if name not in ("markdown", "catalog"):
             seed(args.phase9 / name, *(["--scalar", source] if name == "mistune" else []))
+        # Saved runs can be under an ignored target/ in the source checkout.
+        # Stage their Python baselines outside Git just like the advanced drivers.
+        project = args.out / ("project-" + name)
+        shutil.copytree(source / "baseline", project, ignore=shutil.ignore_patterns("__pycache__", ".git"))
         limits = ["--max-candidates", "2", "--target", "100"] if name == "link-widths" else []
         result = subprocess.run([
-            args.turbo, "auto", "--project", source / "baseline", "--cache", cache,
+            args.turbo, "auto", "--project", project, "--cache", cache,
             "--cache-only", "--out", output, "--export", export, "--json", *limits,
             "--test", sys.executable, "check.py", "--", sys.executable, driver,
         ], stdout=subprocess.PIPE)

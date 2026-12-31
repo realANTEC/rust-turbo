@@ -45,20 +45,20 @@ def inspect_archive(archive, expected=None):
                   "target": TARGET, "files": len(data), "dependencies": len(manifest["dependencies"])}
 
 
-def smoke(folder, version):
+def smoke(folder, version, *, pip_installed=False):
     # Exercise the same setup as a user without Git, Rust, the engine or Codex on PATH.
     env = os.environ.copy()
     system = Path(os.environ["SystemRoot"]) / "System32"
-    env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), str(system)])
+    env["PATH"] = str(system) if pip_installed else os.pathsep.join([str(Path(sys.executable).parent), str(system)])
 
     def run(*args, codes=(0,)):
         result = subprocess.run([folder / "turbo.exe", *args], cwd=folder.parent,
                                 env=env, capture_output=True, timeout=120, text=True, encoding="utf-8")
-        require(result.returncode in codes, f"Failed {args}: {result.stderr or result.stdout}")
+        require(result.returncode in codes, f"Failed {args} (exit {result.returncode}): {result.stderr or result.stdout}")
         return result
 
     require(run("--version").stdout.strip() == f"turbo {version}", "Wrong executable version")
-    options = ("--json", "--python", sys.executable)
+    options = ("--json",) if pip_installed else ("--json", "--python", sys.executable)
     doctor = json.loads(run("doctor", "--mode", "demo", *options).stdout)
     require(doctor["ready"] and doctor["mode"] == "demo" and len(doctor["checks"]) == 1
             and doctor["version"] == version, "Unexpected doctor results")
