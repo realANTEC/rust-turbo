@@ -1,0 +1,646 @@
+{
+  "batch-mdurl": {
+    "export_output": "1885449660",
+    "elapsed_ms": 2999,
+    "cache": {
+      "native": {
+        "key": "7de35055be9d8644f1693f1d09a8b8630e6226ebbdecf1cc14e9cb33b4e4d540",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "1257571a98e144dfcf181ab0b2cf3baf34ed9ab6e38a71d583aaf822bb9627cb",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "encode",
+    "stages": [],
+    "items": 38000,
+    "calls": 3,
+    "size": 16384,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "incremental": {
+      "decision": "reject",
+      "reason": "median runtime fell by less than 5% or increased",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 133149000,
+              "candidate_ns": 142346000
+            },
+            {
+              "baseline_ns": 134055100,
+              "candidate_ns": 139000700
+            },
+            {
+              "baseline_ns": 139345700,
+              "candidate_ns": 141061800
+            },
+            {
+              "baseline_ns": 135826600,
+              "candidate_ns": 141215600
+            },
+            {
+              "baseline_ns": 137023100,
+              "candidate_ns": 141525800
+            }
+          ],
+          "baseline_median_ns": 135826600,
+          "candidate_median_ns": 141215600,
+          "baseline_mad_percent": 1.3042364308611125,
+          "wins": 0,
+          "speedup": 0.961838493764145,
+          "saving_percent": -3.9675586372625027
+        }
+      ]
+    },
+    "overall": null
+  },
+  "pipeline-mdurl": {
+    "export_output": "1885449660",
+    "elapsed_ms": 2834,
+    "cache": {
+      "native": {
+        "key": "97aca3fd98835dbe333c01568d8d757b65e806187d2786d6f7b63e63fc66ed8f",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "1cd3a98fa260488eab6fd737dfafa737e1ea25b2f1be90300ba6a456834b7558",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "encode",
+    "stages": [
+      "encode",
+      "str.encode",
+      "zlib.crc32"
+    ],
+    "items": 38000,
+    "calls": 3,
+    "size": 16384,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "incremental": {
+      "decision": "reject",
+      "reason": "median runtime fell by less than 5% or increased",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 141238400,
+              "candidate_ns": 135718600
+            },
+            {
+              "baseline_ns": 138740700,
+              "candidate_ns": 139290300
+            },
+            {
+              "baseline_ns": 139785600,
+              "candidate_ns": 140032100
+            },
+            {
+              "baseline_ns": 139908700,
+              "candidate_ns": 140484800
+            },
+            {
+              "baseline_ns": 138664600,
+              "candidate_ns": 141253500
+            }
+          ],
+          "baseline_median_ns": 139785600,
+          "candidate_median_ns": 140032100,
+          "baseline_mad_percent": 0.7475018886065518,
+          "wins": 1,
+          "speedup": 0.9982396893283754,
+          "saving_percent": -0.17634148295675445
+        }
+      ]
+    },
+    "overall": null
+  },
+  "batch-labels": {
+    "export_output": "70000 784 2640173691",
+    "elapsed_ms": 7529,
+    "cache": {
+      "native": {
+        "key": "6741288e180eb119077b5daaf70257650358ddaa7292f6ccb4dab11b0925f508",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "ff288cd78bfcb44ea2a1bf6d67f38b664be2de1cd68d1d77df7843dd7f187271",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "xl_pixel_width",
+    "stages": [],
+    "items": 70000,
+    "calls": 18,
+    "size": 4096,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "incremental": {
+      "decision": "reject",
+      "reason": "median runtime fell by less than 5% or increased",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 360424500,
+              "candidate_ns": 350999300
+            },
+            {
+              "baseline_ns": 348585500,
+              "candidate_ns": 359398300
+            },
+            {
+              "baseline_ns": 349714700,
+              "candidate_ns": 359190000
+            },
+            {
+              "baseline_ns": 353547800,
+              "candidate_ns": 361135500
+            },
+            {
+              "baseline_ns": 369429500,
+              "candidate_ns": 366071000
+            }
+          ],
+          "baseline_median_ns": 353547800,
+          "candidate_median_ns": 359398300,
+          "baseline_mad_percent": 1.40357258622455,
+          "wins": 2,
+          "speedup": 0.9837214032453687,
+          "saving_percent": -1.6547974559592893
+        }
+      ]
+    },
+    "overall": null
+  },
+  "pipeline-labels": {
+    "export_output": "70000 784 2640173691",
+    "elapsed_ms": 7032,
+    "cache": {
+      "native": {
+        "key": "ec4eaf3dccd6828f32ce976c718c1358a399a9842a29b19ca7736c2ec93e7253",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "aa653e15a93cc785ee5a33ca18f39cc8bebcd9dfb6517a03cd484e79812fa339",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "xl_pixel_width",
+    "stages": [
+      "xl_pixel_width",
+      "cell_autofit_width"
+    ],
+    "items": 70000,
+    "calls": 5,
+    "size": 16384,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "incremental": {
+      "decision": "reject",
+      "reason": "median runtime fell by less than 5% or increased",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 350478300,
+              "candidate_ns": 355068700
+            },
+            {
+              "baseline_ns": 354589100,
+              "candidate_ns": 360521700
+            },
+            {
+              "baseline_ns": 349426400,
+              "candidate_ns": 359110200
+            },
+            {
+              "baseline_ns": 359362400,
+              "candidate_ns": 362719000
+            },
+            {
+              "baseline_ns": 364220700,
+              "candidate_ns": 350933300
+            }
+          ],
+          "baseline_median_ns": 354589100,
+          "candidate_median_ns": 359110200,
+          "baseline_mad_percent": 1.3461496701393247,
+          "wins": 1,
+          "speedup": 0.9874102712760595,
+          "saving_percent": -1.275025092423876
+        }
+      ]
+    },
+    "overall": null
+  },
+  "batch-mistune": {
+    "export_output": "2938567765",
+    "elapsed_ms": 11011,
+    "cache": {
+      "native": {
+        "key": "8ff0b4540a64245b7569b718f9aeef0a7d7fe21fade82f3649a17d19411ef8d8",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "ad5bfaff498c52106e6211e7a544cca599158ae3731a764edd8de0d08af72faf",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "HTMLRenderer.block_html",
+    "stages": [],
+    "items": 10000,
+    "calls": 40,
+    "size": 256,
+    "decision": "accept",
+    "reason": "Original comparison. output matched and the candidate met both performance thresholds",
+    "incremental": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 382756600,
+              "candidate_ns": 276498500
+            },
+            {
+              "baseline_ns": 375499800,
+              "candidate_ns": 301061500
+            },
+            {
+              "baseline_ns": 366275400,
+              "candidate_ns": 266081900
+            },
+            {
+              "baseline_ns": 357431100,
+              "candidate_ns": 269496500
+            },
+            {
+              "baseline_ns": 346210100,
+              "candidate_ns": 249329900
+            }
+          ],
+          "baseline_median_ns": 366275400,
+          "candidate_median_ns": 269496500,
+          "baseline_mad_percent": 2.518432851346282,
+          "wins": 5,
+          "speedup": 1.3591100441007582,
+          "saving_percent": 26.422440600706466
+        }
+      ]
+    },
+    "overall": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 454394200,
+              "candidate_ns": 254568000
+            },
+            {
+              "baseline_ns": 456645000,
+              "candidate_ns": 260319600
+            },
+            {
+              "baseline_ns": 454037600,
+              "candidate_ns": 256234600
+            },
+            {
+              "baseline_ns": 452826300,
+              "candidate_ns": 259331700
+            },
+            {
+              "baseline_ns": 456590200,
+              "candidate_ns": 313155300
+            }
+          ],
+          "baseline_median_ns": 454394200,
+          "candidate_median_ns": 259331700,
+          "baseline_mad_percent": 0.34505281977630875,
+          "wins": 5,
+          "speedup": 1.7521737604774117,
+          "saving_percent": 42.928034732837695
+        }
+      ]
+    }
+  },
+  "pipeline-mistune": {
+    "export_output": "2938567765",
+    "elapsed_ms": 12914,
+    "cache": {
+      "native": {
+        "key": "53560cb59006d4870dc04a20fd7d22ff00131253c0d275e08f4c7660aa9bda60",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "c545f7bf9ad2d0bfe82e9bc8aec05c995bce50d8893b6ae2c614aabba7724fc4",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "HTMLRenderer.block_html",
+    "stages": [
+      "HTMLRenderer.block_html",
+      "str.encode",
+      "zlib.crc32"
+    ],
+    "items": 10000,
+    "calls": 157,
+    "size": 64,
+    "decision": "accept",
+    "reason": "Original comparison. output matched and the candidate met both performance thresholds",
+    "incremental": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 282620900,
+              "candidate_ns": 217737500
+            },
+            {
+              "baseline_ns": 258077900,
+              "candidate_ns": 210346400
+            },
+            {
+              "baseline_ns": 266913700,
+              "candidate_ns": 214640600
+            },
+            {
+              "baseline_ns": 259459600,
+              "candidate_ns": 230585700
+            },
+            {
+              "baseline_ns": 290566600,
+              "candidate_ns": 240983700
+            }
+          ],
+          "baseline_median_ns": 266913700,
+          "candidate_median_ns": 217737500,
+          "baseline_mad_percent": 3.3103583667679852,
+          "wins": 5,
+          "speedup": 1.2258508525173661,
+          "saving_percent": 18.424007460089165
+        },
+        {
+          "pairs": [
+            {
+              "baseline_ns": 309875800,
+              "candidate_ns": 204539300
+            },
+            {
+              "baseline_ns": 257883300,
+              "candidate_ns": 195353600
+            },
+            {
+              "baseline_ns": 250394300,
+              "candidate_ns": 197758100
+            },
+            {
+              "baseline_ns": 258713900,
+              "candidate_ns": 203775900
+            },
+            {
+              "baseline_ns": 258487000,
+              "candidate_ns": 196896500
+            }
+          ],
+          "baseline_median_ns": 258487000,
+          "candidate_median_ns": 197758100,
+          "baseline_mad_percent": 0.23355139716890985,
+          "wins": 5,
+          "speedup": 1.3070867893653912,
+          "saving_percent": 23.49398615791123
+        }
+      ]
+    },
+    "overall": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 456494800,
+              "candidate_ns": 191446200
+            },
+            {
+              "baseline_ns": 444682200,
+              "candidate_ns": 192760500
+            },
+            {
+              "baseline_ns": 461464100,
+              "candidate_ns": 222605900
+            },
+            {
+              "baseline_ns": 501890200,
+              "candidate_ns": 212477000
+            },
+            {
+              "baseline_ns": 445471900,
+              "candidate_ns": 195851700
+            }
+          ],
+          "baseline_median_ns": 456494800,
+          "candidate_median_ns": 195851700,
+          "baseline_mad_percent": 2.4146824892638428,
+          "wins": 5,
+          "speedup": 2.3308186755591094,
+          "saving_percent": 57.096619720531315
+        }
+      ]
+    }
+  },
+  "pipeline-link-widths": {
+    "export_output": "57781770",
+    "elapsed_ms": 6906,
+    "cache": {
+      "native": {
+        "key": "6778150116aac186836b2c2944bd913d81e72f537fcebc97fe04211a71446441",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "f9ed2cdcb638ca60d185d6f6dfa61ec19efabe18a989bc3affea8ca4e1f9c034",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "encode",
+    "stages": [
+      "encode",
+      "xl_pixel_width",
+      "sum"
+    ],
+    "items": 48000,
+    "calls": 12,
+    "size": 4096,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "incremental": {
+      "decision": "reject",
+      "reason": "median runtime fell by less than 5% or increased",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 363202300,
+              "candidate_ns": 359339400
+            },
+            {
+              "baseline_ns": 366942400,
+              "candidate_ns": 357621200
+            },
+            {
+              "baseline_ns": 367315100,
+              "candidate_ns": 358405400
+            },
+            {
+              "baseline_ns": 367299600,
+              "candidate_ns": 360855300
+            },
+            {
+              "baseline_ns": 377155600,
+              "candidate_ns": 360140200
+            }
+          ],
+          "baseline_median_ns": 367299600,
+          "candidate_median_ns": 359339400,
+          "baseline_mad_percent": 0.09725031010107281,
+          "wins": 5,
+          "speedup": 1.0221523161668329,
+          "saving_percent": 2.167222616087794
+        }
+      ]
+    },
+    "overall": null
+  },
+  "batch-descriptions": {
+    "export_output": "80000 12844 1951749523",
+    "elapsed_ms": 53388,
+    "cache": {
+      "native": {
+        "key": "54bd60dc14af30247a3c66df21db0034ea9d29adc9b500ba44909564b70ca823",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "1fa8020a28dd507b1c9baa04a5f2f8af1854bbafc59a00a0af2d7f86e95b9f07",
+        "hit": true,
+        "stored": false
+      }
+    },
+    "function": "xl_pixel_width",
+    "stages": [],
+    "items": 80000,
+    "calls": 20,
+    "size": 4096,
+    "decision": "accept",
+    "reason": "Original comparison. output matched and the candidate met both performance thresholds",
+    "incremental": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 458613200,
+              "candidate_ns": 375665000
+            },
+            {
+              "baseline_ns": 429304200,
+              "candidate_ns": 368174200
+            },
+            {
+              "baseline_ns": 427854100,
+              "candidate_ns": 363289000
+            },
+            {
+              "baseline_ns": 432391600,
+              "candidate_ns": 364026400
+            },
+            {
+              "baseline_ns": 432259200,
+              "candidate_ns": 355023200
+            }
+          ],
+          "baseline_median_ns": 432259200,
+          "candidate_median_ns": 364026400,
+          "baseline_mad_percent": 0.6836176072134497,
+          "wins": 5,
+          "speedup": 1.1874391527647445,
+          "saving_percent": 15.785158534508925
+        }
+      ]
+    },
+    "overall": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 7169106700,
+              "candidate_ns": 359361100
+            },
+            {
+              "baseline_ns": 7035035800,
+              "candidate_ns": 364044900
+            },
+            {
+              "baseline_ns": 7134535900,
+              "candidate_ns": 366354600
+            },
+            {
+              "baseline_ns": 7095386000,
+              "candidate_ns": 350258500
+            },
+            {
+              "baseline_ns": 6974425800,
+              "candidate_ns": 376023800
+            }
+          ],
+          "baseline_median_ns": 7095386000,
+          "candidate_median_ns": 364044900,
+          "baseline_mad_percent": 0.8505555582176925,
+          "wins": 5,
+          "speedup": 19.49041450656224,
+          "saving_percent": 94.86927279220609
+        }
+      ]
+    }
+  },
+  "pipeline-descriptions": {
+    "export_output": "80000 12844 1951749523",
+    "elapsed_ms": 1243,
+    "cache": null,
+    "function": "xl_pixel_width",
+    "stages": [],
+    "items": 0,
+    "calls": 0,
+    "size": 256,
+    "decision": "inconclusive",
+    "reason": "No compatible downstream function or reduction",
+    "incremental": null,
+    "overall": null
+  }
+}

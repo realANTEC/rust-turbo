@@ -1,0 +1,58 @@
+[
+  {
+    "checked": 4,
+    "ok": true,
+    "selected": "trial-01",
+    "state": "complete",
+    "job": "mdurl"
+  },
+  {
+    "checked": 4,
+    "ok": true,
+    "selected": "pipeline-trial",
+    "state": "complete",
+    "job": "mistune"
+  },
+  {
+    "checked": 4,
+    "ok": true,
+    "selected": "trial-01",
+    "state": "complete",
+    "job": "labels"
+  },
+  {
+    "checked": 4,
+    "ok": true,
+    "selected": "trial-02",
+    "state": "complete",
+    "job": "link-widths"
+  },
+  {
+    "checked": 1,
+    "ok": true,
+    "selected": "baseline",
+    "state": "complete",
+    "job": "markdown"
+  },
+  {
+    "checked": 3,
+    "ok": true,
+    "selected": "batch-trial",
+    "state": "complete",
+    "job": "catalog"
+  },
+  {
+    "checked": 4,
+    "ok": true,
+    "selected": "trial-02",
+    "state": "complete",
+    "job": "advanced/deep"
+  },
+  {
+    "checked": 6,
+    "ok": true,
+    "selected": "pipeline-trial",
+    "state": "complete",
+    "job": "advanced/multi"
+  }
+]

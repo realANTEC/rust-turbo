@@ -1,0 +1,217 @@
+{
+  "package": "mistune 3.2.1",
+  "driver": "benchmarks/mistune/renderer.py",
+  "port_writer": "tests/fixtures/package_writer.py",
+  "turbo_version": "0.3.0",
+  "platform": "windows-x86_64",
+  "python_version": "Python 3.12.5",
+  "engine_version": "rust-anything 6.5.0",
+  "elapsed_ms": 77764,
+  "target": 1.3,
+  "stop_reason": "candidate_limit",
+  "candidate": {
+    "name": "HTMLRenderer.block_html",
+    "file": "mistune/renderers/html.py",
+    "class": "experimental",
+    "share": 47.72031260006468,
+    "line": 135,
+    "ceiling": 1.91,
+    "why": "Isolated scalar computation · fields _escape · helpers mistune/util.py::escape",
+    "review": {
+      "rank": 1,
+      "reason": "Confirmed isolated work in two profiles",
+      "samples": [
+        {
+          "duration_ms": 563.6979,
+          "calls": 10000,
+          "self_pct": 1.7661587882445544,
+          "closure_pct": 47.72031260006468
+        },
+        {
+          "duration_ms": 563.6225999999999,
+          "calls": 10000,
+          "self_pct": 1.7630059546937975,
+          "closure_pct": 47.80273182799981
+        }
+      ]
+    },
+    "bridge": {
+      "symbol": "turbo_block_html_41bc8fc584",
+      "fields": [
+        "_escape"
+      ],
+      "helpers": [
+        "mistune/util.py::escape"
+      ]
+    }
+  },
+  "matched": 1277,
+  "cases": 1277,
+  "native_verified": true,
+  "incremental": {
+    "decision": "accept",
+    "reason": "output matched and the candidate met both performance thresholds",
+    "rounds": [
+      {
+        "pairs": [
+          {
+            "baseline_ns": 444227700,
+            "candidate_ns": 350950700
+          },
+          {
+            "baseline_ns": 441909700,
+            "candidate_ns": 335534100
+          },
+          {
+            "baseline_ns": 443331400,
+            "candidate_ns": 349827200
+          },
+          {
+            "baseline_ns": 438862100,
+            "candidate_ns": 352077700
+          },
+          {
+            "baseline_ns": 443623200,
+            "candidate_ns": 344629300
+          }
+        ],
+        "baseline_median_ns": 443331400,
+        "candidate_median_ns": 349827200,
+        "baseline_mad_percent": 0.20217381399106854,
+        "wins": 5,
+        "speedup": 1.2672868204645036,
+        "saving_percent": 21.09126490927554
+      }
+    ]
+  },
+  "overall": {
+    "decision": "accept",
+    "reason": "output matched and the candidate met both performance thresholds",
+    "rounds": [
+      {
+        "pairs": [
+          {
+            "baseline_ns": 440393600,
+            "candidate_ns": 351331100
+          },
+          {
+            "baseline_ns": 457435500,
+            "candidate_ns": 362407200
+          },
+          {
+            "baseline_ns": 443770100,
+            "candidate_ns": 350826000
+          },
+          {
+            "baseline_ns": 440656800,
+            "candidate_ns": 354837900
+          },
+          {
+            "baseline_ns": 447228000,
+            "candidate_ns": 342328800
+          }
+        ],
+        "baseline_median_ns": 443770100,
+        "candidate_median_ns": 351331100,
+        "baseline_mad_percent": 0.760866944393054,
+        "wins": 5,
+        "speedup": 1.2631107806852282,
+        "saving_percent": 20.83038041544485
+      }
+    ]
+  },
+  "verification": {
+    "decision": "accept",
+    "reason": "output matched and the candidate met both performance thresholds",
+    "rounds": [
+      {
+        "pairs": [
+          {
+            "baseline_ns": 448486400,
+            "candidate_ns": 349690300
+          },
+          {
+            "baseline_ns": 448751600,
+            "candidate_ns": 353986100
+          },
+          {
+            "baseline_ns": 445183000,
+            "candidate_ns": 351748300
+          },
+          {
+            "baseline_ns": 446304300,
+            "candidate_ns": 353403900
+          },
+          {
+            "baseline_ns": 447787600,
+            "candidate_ns": 362472300
+          }
+        ],
+        "baseline_median_ns": 447787600,
+        "candidate_median_ns": 353403900,
+        "baseline_mad_percent": 0.21528063751653687,
+        "wins": 5,
+        "speedup": 1.267070340763076,
+        "saving_percent": 21.077783306192487
+      }
+    ]
+  },
+  "markdown_workload": {
+    "driver": "benchmarks/mistune/bench.py",
+    "candidates": [
+      {
+        "name": "escape",
+        "file": "mistune/util.py",
+        "class": "experimental",
+        "share": 3.209828434724516,
+        "line": 22,
+        "ceiling": 1.03,
+        "why": "Isolated scalar computation",
+        "review": {
+          "rank": null,
+          "reason": "Individual speedup ceiling below 1.06x",
+          "samples": [
+            {
+              "duration_ms": 965.9239,
+              "calls": 28800,
+              "self_pct": 1.8464291027481565,
+              "closure_pct": 3.209828434724516
+            }
+          ]
+        },
+        "bridge": {
+          "symbol": "turbo_escape_a6575dc0f1",
+          "fields": [],
+          "helpers": []
+        }
+      }
+    ],
+    "skipped": [
+      {
+        "name": "Markdown.__call__",
+        "file": "mistune/markdown.py",
+        "reason": "Requires scalar annotations (str, int, float or bool)"
+      },
+      {
+        "name": "Markdown.parse",
+        "file": "mistune/markdown.py",
+        "reason": "Requires scalar annotations (str, int, float or bool)"
+      },
+      {
+        "name": "Markdown.render_state",
+        "file": "mistune/markdown.py",
+        "reason": "Requires scalar annotations (str, int, float or bool)"
+      },
+      {
+        "name": "BaseRenderer.__call__",
+        "file": "mistune/core.py",
+        "reason": "Requires scalar annotations (str, int, float or bool)"
+      },
+      {
+        "name": "BaseRenderer.render_tokens",
+        "file": "mistune/core.py",
+        "reason": "Requires scalar annotations (str, int, float or bool)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "rust-turbo"
+version = "1.0.0-rc.1"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+description = "Profile Python workloads and keep verified Rust speedups"
+readme = "README.md"
+
+[[bin]]
+name = "turbo"
+path = "src/main.rs"
+
+[workspace]
+members = ["examples/scoring/candidate"]
+default-members = [".", "examples/scoring/candidate"]
+resolver = "3"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = "symbols"

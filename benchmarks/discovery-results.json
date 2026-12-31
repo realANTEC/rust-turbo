@@ -1,0 +1,248 @@
+{
+  "description": "Phase 5 automatic selection on Windows x64. Local fixture ports with Rust Anything 6.5.0 and Python 3.12.5. Pre-release optimizer and 0.2.0 verification.",
+  "mdurl": {
+    "mode": "auto",
+    "candidates": [
+      {
+        "name": "encode",
+        "file": "mdurl/_encode.py",
+        "class": "experimental",
+        "share": 84.08093817174999,
+        "line": 45,
+        "ceiling": 6.28,
+        "why": "84% of the run: at most 6.28x for the whole run, but `analyze` marks its code caution.",
+        "review": {
+          "rank": 1,
+          "reason": "Confirmed direct work in two profiles",
+          "samples": [
+            {
+              "duration_ms": 1666.9613000000002,
+              "calls": 38000,
+              "self_pct": 36.08945210665658
+            },
+            {
+              "duration_ms": 1567.2943,
+              "calls": 38000,
+              "self_pct": 38.54216786215583
+            }
+          ]
+        }
+      }
+    ],
+    "stop": "target_reached",
+    "elapsed_ms": 105818,
+    "attempts": 1,
+    "selected": "encode",
+    "native_verified": true,
+    "matched": 1326,
+    "cases": 1326,
+    "overall": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 551407400,
+              "candidate_ns": 134758000
+            },
+            {
+              "baseline_ns": 545929100,
+              "candidate_ns": 133847400
+            },
+            {
+              "baseline_ns": 527856400,
+              "candidate_ns": 130994600
+            },
+            {
+              "baseline_ns": 537625600,
+              "candidate_ns": 133673500
+            },
+            {
+              "baseline_ns": 539371700,
+              "candidate_ns": 137322900
+            }
+          ],
+          "baseline_median_ns": 539371700,
+          "candidate_median_ns": 133847400,
+          "baseline_mad_percent": 1.215747878503822,
+          "wins": 5,
+          "speedup": 4.029751044846594,
+          "saving_percent": 75.18457123352968
+        }
+      ]
+    },
+    "verify": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 566825600,
+              "candidate_ns": 143519200
+            },
+            {
+              "baseline_ns": 587301400,
+              "candidate_ns": 149865800
+            },
+            {
+              "baseline_ns": 567798500,
+              "candidate_ns": 138734600
+            },
+            {
+              "baseline_ns": 545994600,
+              "candidate_ns": 136358800
+            },
+            {
+              "baseline_ns": 573243700,
+              "candidate_ns": 147465200
+            }
+          ],
+          "baseline_median_ns": 567798500,
+          "candidate_median_ns": 143519200,
+          "baseline_mad_percent": 0.959002181231546,
+          "wins": 5,
+          "speedup": 3.9562546335263855,
+          "saving_percent": 74.72356830812339
+        }
+      ]
+    }
+  },
+  "xlsxwriter": {
+    "mode": "auto",
+    "candidates": [
+      {
+        "name": "xl_pixel_width",
+        "file": "xlsxwriter/utility.py",
+        "class": "experimental",
+        "share": 79.34148095454735,
+        "line": 495,
+        "ceiling": 4.84,
+        "why": "79% of the run: at most 4.84x for the whole run, but `analyze` marks its code caution.",
+        "review": {
+          "rank": 1,
+          "reason": "Confirmed direct work in two profiles",
+          "samples": [
+            {
+              "duration_ms": 2366.4494,
+              "calls": 70000,
+              "self_pct": 44.549568649133164
+            },
+            {
+              "duration_ms": 2374.1053,
+              "calls": 70000,
+              "self_pct": 44.63964172103065
+            }
+          ]
+        }
+      },
+      {
+        "name": "cell_autofit_width",
+        "file": "xlsxwriter/utility.py",
+        "class": "experimental",
+        "share": 80.48262092567877,
+        "line": 477,
+        "ceiling": 5.12,
+        "why": "80% of the run: at most 5.12x for the whole run, but `analyze` marks its code caution.",
+        "review": {
+          "rank": null,
+          "reason": "Less than 10% direct work after excluding callees",
+          "samples": [
+            {
+              "duration_ms": 2366.4494,
+              "calls": 70000,
+              "self_pct": 0.9256399059282654
+            }
+          ]
+        }
+      }
+    ],
+    "stop": "target_reached",
+    "elapsed_ms": 192609,
+    "attempts": 1,
+    "selected": "xl_pixel_width",
+    "native_verified": true,
+    "matched": 1282,
+    "cases": 1282,
+    "overall": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 745475000,
+              "candidate_ns": 377990900
+            },
+            {
+              "baseline_ns": 722382400,
+              "candidate_ns": 386578000
+            },
+            {
+              "baseline_ns": 732896800,
+              "candidate_ns": 405812300
+            },
+            {
+              "baseline_ns": 747602900,
+              "candidate_ns": 433345600
+            },
+            {
+              "baseline_ns": 713336200,
+              "candidate_ns": 367568800
+            }
+          ],
+          "baseline_median_ns": 732896800,
+          "candidate_median_ns": 386578000,
+          "baseline_mad_percent": 1.7162307162481811,
+          "wins": 5,
+          "speedup": 1.895857498357382,
+          "saving_percent": 47.25341958103788
+        }
+      ]
+    },
+    "verify": {
+      "decision": "accept",
+      "reason": "output matched and the candidate met both performance thresholds",
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "baseline_ns": 751890900,
+              "candidate_ns": 366849900
+            },
+            {
+              "baseline_ns": 722258300,
+              "candidate_ns": 358356800
+            },
+            {
+              "baseline_ns": 705544800,
+              "candidate_ns": 369076600
+            },
+            {
+              "baseline_ns": 716211400,
+              "candidate_ns": 366267000
+            },
+            {
+              "baseline_ns": 727985300,
+              "candidate_ns": 361265700
+            }
+          ],
+          "baseline_median_ns": 722258300,
+          "candidate_median_ns": 366267000,
+          "baseline_mad_percent": 0.8372212545013328,
+          "wins": 5,
+          "speedup": 1.9719447834503245,
+          "saving_percent": 49.28864091973744
+        }
+      ]
+    }
+  },
+  "mistune": {
+    "mode": "auto",
+    "candidates": [],
+    "stop": "exhausted",
+    "elapsed_ms": 2260,
+    "attempts": 0
+  }
+}

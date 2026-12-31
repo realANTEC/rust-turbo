@@ -1,0 +1,859 @@
+{
+  "warm-mdurl": {
+    "elapsed_ms": 15643,
+    "speedup": 3.9994102723018736,
+    "export_output": "1885449660",
+    "attempts": [
+      {
+        "function": "encode",
+        "cache": {
+          "key": "cee85de41c12417b5776795450a62c8b0a7c01d571b42c091cd2f11b2af78a92",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 586713100,
+                  "candidate_ns": 147807900
+                },
+                {
+                  "baseline_ns": 587474900,
+                  "candidate_ns": 142602400
+                },
+                {
+                  "baseline_ns": 578631100,
+                  "candidate_ns": 147540700
+                },
+                {
+                  "baseline_ns": 578398800,
+                  "candidate_ns": 145289100
+                },
+                {
+                  "baseline_ns": 567534800,
+                  "candidate_ns": 142143600
+                }
+              ],
+              "baseline_median_ns": 578631100,
+              "candidate_median_ns": 145289100,
+              "baseline_mad_percent": 1.3967448344895392,
+              "wins": 5,
+              "speedup": 3.982618792462752,
+              "saving_percent": 74.89089335156717
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 576712800,
+                  "candidate_ns": 140591200
+                },
+                {
+                  "baseline_ns": 570852800,
+                  "candidate_ns": 141879200
+                },
+                {
+                  "baseline_ns": 572383200,
+                  "candidate_ns": 143116900
+                },
+                {
+                  "baseline_ns": 571004500,
+                  "candidate_ns": 145161400
+                },
+                {
+                  "baseline_ns": 577125900,
+                  "candidate_ns": 144601900
+                }
+              ],
+              "baseline_median_ns": 572383200,
+              "candidate_median_ns": 143116900,
+              "baseline_mad_percent": 0.2673733261213816,
+              "wins": 5,
+              "speedup": 3.9994102723018736,
+              "saving_percent": 74.99631365840227
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "warm-mistune": {
+    "elapsed_ms": 17914,
+    "speedup": 1.2712185475772493,
+    "export_output": "2938567765",
+    "attempts": [
+      {
+        "function": "HTMLRenderer.block_html",
+        "cache": {
+          "key": "e68b1624b41293388a175b27f0edbc3826a5a5c2b5c9ce3fcb962de5b706e764",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 479466800,
+                  "candidate_ns": 382514600
+                },
+                {
+                  "baseline_ns": 504119600,
+                  "candidate_ns": 372235700
+                },
+                {
+                  "baseline_ns": 489604700,
+                  "candidate_ns": 366104300
+                },
+                {
+                  "baseline_ns": 481199000,
+                  "candidate_ns": 366386100
+                },
+                {
+                  "baseline_ns": 492786500,
+                  "candidate_ns": 376011700
+                }
+              ],
+              "baseline_median_ns": 489604700,
+              "candidate_median_ns": 372235700,
+              "baseline_mad_percent": 1.7168340091506475,
+              "wins": 5,
+              "speedup": 1.3153082845089819,
+              "saving_percent": 23.97219634533737
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 488884400,
+                  "candidate_ns": 360121600
+                },
+                {
+                  "baseline_ns": 476447400,
+                  "candidate_ns": 371510900
+                },
+                {
+                  "baseline_ns": 487499800,
+                  "candidate_ns": 386700400
+                },
+                {
+                  "baseline_ns": 484581900,
+                  "candidate_ns": 418646700
+                },
+                {
+                  "baseline_ns": 483555600,
+                  "candidate_ns": 381194800
+                }
+              ],
+              "baseline_median_ns": 484581900,
+              "candidate_median_ns": 381194800,
+              "baseline_mad_percent": 0.602147954762652,
+              "wins": 5,
+              "speedup": 1.2712185475772493,
+              "saving_percent": 21.335320200775143
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "warm-labels": {
+    "elapsed_ms": 38218,
+    "speedup": 1.9379916711869563,
+    "export_output": "70000 784 2640173691",
+    "attempts": [
+      {
+        "function": "xl_pixel_width",
+        "cache": {
+          "key": "287ad7a0a3c0a6725d4ebc36a31b9fd02bd1884e3d7336833b9f3dcca55dc7ae",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1046681900,
+                  "candidate_ns": 528390700
+                },
+                {
+                  "baseline_ns": 975377700,
+                  "candidate_ns": 481660000
+                },
+                {
+                  "baseline_ns": 965731200,
+                  "candidate_ns": 453137800
+                },
+                {
+                  "baseline_ns": 1156902900,
+                  "candidate_ns": 545707900
+                },
+                {
+                  "baseline_ns": 896623800,
+                  "candidate_ns": 444799000
+                }
+              ],
+              "baseline_median_ns": 975377700,
+              "candidate_median_ns": 481660000,
+              "baseline_mad_percent": 7.310419338067704,
+              "wins": 5,
+              "speedup": 2.025033633683511,
+              "saving_percent": 50.618104145706845
+            },
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 863654600,
+                  "candidate_ns": 476978500
+                },
+                {
+                  "baseline_ns": 878137000,
+                  "candidate_ns": 505013400
+                },
+                {
+                  "baseline_ns": 964608600,
+                  "candidate_ns": 659773700
+                },
+                {
+                  "baseline_ns": 870201700,
+                  "candidate_ns": 426214200
+                },
+                {
+                  "baseline_ns": 896427700,
+                  "candidate_ns": 474160700
+                }
+              ],
+              "baseline_median_ns": 878137000,
+              "candidate_median_ns": 476978500,
+              "baseline_mad_percent": 1.6492187437723271,
+              "wins": 5,
+              "speedup": 1.8410410532130903,
+              "saving_percent": 45.68290597025293
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 810303000,
+                  "candidate_ns": 411120000
+                },
+                {
+                  "baseline_ns": 862060200,
+                  "candidate_ns": 418114800
+                },
+                {
+                  "baseline_ns": 843726900,
+                  "candidate_ns": 420800300
+                },
+                {
+                  "baseline_ns": 805777200,
+                  "candidate_ns": 415300500
+                },
+                {
+                  "baseline_ns": 803553500,
+                  "candidate_ns": 433842400
+                }
+              ],
+              "baseline_median_ns": 810303000,
+              "candidate_median_ns": 418114800,
+              "baseline_mad_percent": 0.8329600161914741,
+              "wins": 5,
+              "speedup": 1.9379916711869563,
+              "saving_percent": 48.400191039648135
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "warm-catalog": {
+    "elapsed_ms": 216619,
+    "speedup": 14.939785154200896,
+    "export_output": "80000 12844 1951749523",
+    "attempts": [
+      {
+        "function": "xl_pixel_width",
+        "cache": {
+          "key": "287ad7a0a3c0a6725d4ebc36a31b9fd02bd1884e3d7336833b9f3dcca55dc7ae",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 7529687400,
+                  "candidate_ns": 519553300
+                },
+                {
+                  "baseline_ns": 7574204900,
+                  "candidate_ns": 486820900
+                },
+                {
+                  "baseline_ns": 7537934700,
+                  "candidate_ns": 454329300
+                },
+                {
+                  "baseline_ns": 7312847700,
+                  "candidate_ns": 446915200
+                },
+                {
+                  "baseline_ns": 7792131700,
+                  "candidate_ns": 516036400
+                }
+              ],
+              "baseline_median_ns": 7537934700,
+              "candidate_median_ns": 486820900,
+              "baseline_mad_percent": 0.4811689334480438,
+              "wins": 5,
+              "speedup": 15.483999762541009,
+              "saving_percent": 93.54172038661997
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 9269925000,
+                  "candidate_ns": 632379100
+                },
+                {
+                  "baseline_ns": 8502230300,
+                  "candidate_ns": 794669200
+                },
+                {
+                  "baseline_ns": 8188010700,
+                  "candidate_ns": 493184000
+                },
+                {
+                  "baseline_ns": 8062929900,
+                  "candidate_ns": 485082800
+                },
+                {
+                  "baseline_ns": 7963046500,
+                  "candidate_ns": 548067500
+                }
+              ],
+              "baseline_median_ns": 8188010700,
+              "candidate_median_ns": 548067500,
+              "baseline_mad_percent": 2.747482975321466,
+              "wins": 5,
+              "speedup": 14.939785154200896,
+              "saving_percent": 93.30646331470965
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "warm-links": {
+    "elapsed_ms": 112589,
+    "speedup": 3.924412878173741,
+    "export_output": "57781770",
+    "attempts": [
+      {
+        "function": "encode",
+        "cache": {
+          "key": "cee85de41c12417b5776795450a62c8b0a7c01d571b42c091cd2f11b2af78a92",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 2261215000,
+                  "candidate_ns": 1058449500
+                },
+                {
+                  "baseline_ns": 1796017900,
+                  "candidate_ns": 859566200
+                },
+                {
+                  "baseline_ns": 1737684800,
+                  "candidate_ns": 822910400
+                },
+                {
+                  "baseline_ns": 1707224000,
+                  "candidate_ns": 814342500
+                },
+                {
+                  "baseline_ns": 1693262100,
+                  "candidate_ns": 879370100
+                }
+              ],
+              "baseline_median_ns": 1737684800,
+              "candidate_median_ns": 859566200,
+              "baseline_mad_percent": 2.556430257086901,
+              "wins": 5,
+              "speedup": 2.0215834452308616,
+              "saving_percent": 50.53382523688992
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1960952100,
+                  "candidate_ns": 900944500
+                },
+                {
+                  "baseline_ns": 1904138000,
+                  "candidate_ns": 866443300
+                },
+                {
+                  "baseline_ns": 1662957900,
+                  "candidate_ns": 799999200
+                },
+                {
+                  "baseline_ns": 1771165400,
+                  "candidate_ns": 874383700
+                },
+                {
+                  "baseline_ns": 1694485700,
+                  "candidate_ns": 894203400
+                }
+              ],
+              "baseline_median_ns": 1771165400,
+              "candidate_median_ns": 874383700,
+              "baseline_mad_percent": 6.1093955426184365,
+              "wins": 5,
+              "speedup": 2.025615756560878,
+              "saving_percent": 50.63229554958559
+            },
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1765581000,
+                  "candidate_ns": 817893000
+                },
+                {
+                  "baseline_ns": 1725732400,
+                  "candidate_ns": 844142700
+                },
+                {
+                  "baseline_ns": 1712116800,
+                  "candidate_ns": 914511700
+                },
+                {
+                  "baseline_ns": 1799458800,
+                  "candidate_ns": 1041220800
+                },
+                {
+                  "baseline_ns": 1769099700,
+                  "candidate_ns": 904913100
+                }
+              ],
+              "baseline_median_ns": 1765581000,
+              "candidate_median_ns": 904913100,
+              "baseline_mad_percent": 1.918790471805032,
+              "wins": 5,
+              "speedup": 1.9511055812983589,
+              "saving_percent": 48.74700735905064
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      },
+      {
+        "function": "xl_pixel_width",
+        "cache": {
+          "key": "287ad7a0a3c0a6725d4ebc36a31b9fd02bd1884e3d7336833b9f3dcca55dc7ae",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 891929300,
+                  "candidate_ns": 478351900
+                },
+                {
+                  "baseline_ns": 961841100,
+                  "candidate_ns": 489827700
+                },
+                {
+                  "baseline_ns": 797585500,
+                  "candidate_ns": 428793800
+                },
+                {
+                  "baseline_ns": 731626500,
+                  "candidate_ns": 395828200
+                },
+                {
+                  "baseline_ns": 725283000,
+                  "candidate_ns": 391281400
+                }
+              ],
+              "baseline_median_ns": 797585500,
+              "candidate_median_ns": 428793800,
+              "baseline_mad_percent": 9.065172323218013,
+              "wins": 5,
+              "speedup": 1.8600677062028415,
+              "saving_percent": 46.23851612146911
+            },
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 782510900,
+                  "candidate_ns": 414546800
+                },
+                {
+                  "baseline_ns": 796641300,
+                  "candidate_ns": 420999900
+                },
+                {
+                  "baseline_ns": 756592300,
+                  "candidate_ns": 433196700
+                },
+                {
+                  "baseline_ns": 748850900,
+                  "candidate_ns": 412142800
+                },
+                {
+                  "baseline_ns": 776719800,
+                  "candidate_ns": 406651300
+                }
+              ],
+              "baseline_median_ns": 776719800,
+              "candidate_median_ns": 414546800,
+              "baseline_mad_percent": 2.5648245351798677,
+              "wins": 5,
+              "speedup": 1.873660103032999,
+              "saving_percent": 46.6285267866224
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1551179400,
+                  "candidate_ns": 396515500
+                },
+                {
+                  "baseline_ns": 1549119600,
+                  "candidate_ns": 392588500
+                },
+                {
+                  "baseline_ns": 1543436300,
+                  "candidate_ns": 394739200
+                },
+                {
+                  "baseline_ns": 1577888900,
+                  "candidate_ns": 392460000
+                },
+                {
+                  "baseline_ns": 1529710800,
+                  "candidate_ns": 396688000
+                }
+              ],
+              "baseline_median_ns": 1549119600,
+              "candidate_median_ns": 394739200,
+              "baseline_mad_percent": 0.36687289993619604,
+              "wins": 5,
+              "speedup": 3.924412878173741,
+              "saving_percent": 74.5184813361086
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "driver-hit": {
+    "elapsed_ms": 17772,
+    "speedup": 3.852242391884677,
+    "export_output": "1885449660\r\ndriver v2",
+    "attempts": [
+      {
+        "function": "encode",
+        "cache": {
+          "key": "cee85de41c12417b5776795450a62c8b0a7c01d571b42c091cd2f11b2af78a92",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 646485700,
+                  "candidate_ns": 191451000
+                },
+                {
+                  "baseline_ns": 713072000,
+                  "candidate_ns": 180180800
+                },
+                {
+                  "baseline_ns": 609561500,
+                  "candidate_ns": 163455800
+                },
+                {
+                  "baseline_ns": 614557100,
+                  "candidate_ns": 170279100
+                },
+                {
+                  "baseline_ns": 600517900,
+                  "candidate_ns": 160819800
+                }
+              ],
+              "baseline_median_ns": 614557100,
+              "candidate_median_ns": 170279100,
+              "baseline_mad_percent": 2.2844419176021233,
+              "wins": 5,
+              "speedup": 3.609116444707542,
+              "saving_percent": 72.2923874770953
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 618233300,
+                  "candidate_ns": 165736700
+                },
+                {
+                  "baseline_ns": 642082100,
+                  "candidate_ns": 161881200
+                },
+                {
+                  "baseline_ns": 667209400,
+                  "candidate_ns": 189549800
+                },
+                {
+                  "baseline_ns": 660916900,
+                  "candidate_ns": 183541800
+                },
+                {
+                  "baseline_ns": 669774200,
+                  "candidate_ns": 171566800
+                }
+              ],
+              "baseline_median_ns": 660916900,
+              "candidate_median_ns": 171566800,
+              "baseline_mad_percent": 1.34015335362131,
+              "wins": 5,
+              "speedup": 3.852242391884677,
+              "saving_percent": 74.04109351720314
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      }
+    ]
+  },
+  "helper-miss": {
+    "elapsed_ms": 5404,
+    "speedup": null,
+    "export_output": null,
+    "attempts": [
+      {
+        "function": "HTMLRenderer.block_html",
+        "cache": {
+          "key": "e51c721a61ec2889906dea567422c59a8b60b8f7f413f51bc23c8a854f77fb69",
+          "hit": false,
+          "stored": false
+        },
+        "native_verified": false,
+        "incremental": null,
+        "overall": null,
+        "decision": "inconclusive",
+        "reason": "No usable cached port. Generation disabled."
+      }
+    ]
+  },
+  "partial": {
+    "elapsed_ms": 65477,
+    "speedup": 2.134651781070665,
+    "export_output": "57781770",
+    "attempts": [
+      {
+        "function": "encode",
+        "cache": {
+          "key": "cee85de41c12417b5776795450a62c8b0a7c01d571b42c091cd2f11b2af78a92",
+          "hit": true,
+          "stored": false
+        },
+        "native_verified": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1575308900,
+                  "candidate_ns": 728261000
+                },
+                {
+                  "baseline_ns": 1543276700,
+                  "candidate_ns": 741808600
+                },
+                {
+                  "baseline_ns": 1594634400,
+                  "candidate_ns": 749467600
+                },
+                {
+                  "baseline_ns": 1562467800,
+                  "candidate_ns": 758400300
+                },
+                {
+                  "baseline_ns": 1569549500,
+                  "candidate_ns": 749842800
+                }
+              ],
+              "baseline_median_ns": 1569549500,
+              "candidate_median_ns": 749467600,
+              "baseline_mad_percent": 0.4511931608401009,
+              "wins": 5,
+              "speedup": 2.0942192831284503,
+              "saving_percent": 52.24950853732233
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 1576918800,
+                  "candidate_ns": 728506700
+                },
+                {
+                  "baseline_ns": 1585128800,
+                  "candidate_ns": 777323800
+                },
+                {
+                  "baseline_ns": 1559779900,
+                  "candidate_ns": 737912400
+                },
+                {
+                  "baseline_ns": 2864681200,
+                  "candidate_ns": 742570200
+                },
+                {
+                  "baseline_ns": 1936210000,
+                  "candidate_ns": 1164386800
+                }
+              ],
+              "baseline_median_ns": 1585128800,
+              "candidate_median_ns": 742570200,
+              "baseline_mad_percent": 1.5991697330841506,
+              "wins": 5,
+              "speedup": 2.134651781070665,
+              "saving_percent": 53.153951905990226
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "original comparison: output matched and the candidate met both performance thresholds"
+      },
+      {
+        "function": "xl_pixel_width",
+        "cache": {
+          "key": "f8fea7af584d6af4d628928dc46cdcf73f931ece5a5f9dddc80f0bec88d65211",
+          "hit": false,
+          "stored": false
+        },
+        "native_verified": false,
+        "incremental": null,
+        "overall": null,
+        "decision": "inconclusive",
+        "reason": "No usable cached port. Generation disabled."
+      }
+    ]
+  },
+  "corrupt": {
+    "elapsed_ms": 7636,
+    "speedup": null,
+    "export_output": null,
+    "attempts": [
+      {
+        "function": "encode",
+        "cache": {
+          "key": "cee85de41c12417b5776795450a62c8b0a7c01d571b42c091cd2f11b2af78a92",
+          "hit": false,
+          "stored": false,
+          "warning": "unusable entry: cache integrity check failed"
+        },
+        "native_verified": false,
+        "incremental": null,
+        "overall": null,
+        "decision": "inconclusive",
+        "reason": "No usable cached port. Generation disabled."
+      }
+    ]
+  }
+}

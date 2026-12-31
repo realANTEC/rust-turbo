@@ -1,0 +1,115 @@
+{
+  "standard": {
+    "cache": {
+      "native": {
+        "key": "99a5aee2bb3a0100023a497ec4566967b2da5a3eb8d69ec8e7efbc65b427a563",
+        "hit": false,
+        "stored": false
+      },
+      "tuning": {
+        "key": "b8fd90119cdd9034d9852e3a261d3d3c21c2efd0ec526c104463e88a973be3a4",
+        "hit": false,
+        "stored": false
+      }
+    },
+    "size": 256,
+    "decision": "inconclusive",
+    "reason": "No compatible cached native build. Compilation disabled.",
+    "calls": 0,
+    "items": 0,
+    "selected": "trial-01"
+  },
+  "fixed": {
+    "cache": {
+      "native": {
+        "key": "7de35055be9d8644f1693f1d09a8b8630e6226ebbdecf1cc14e9cb33b4e4d540",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": null
+    },
+    "size": 512,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "calls": 75,
+    "items": 38000,
+    "selected": "trial-01"
+  },
+  "downstream": {
+    "cache": {
+      "native": {
+        "key": "66bb1832efab60dc13817465fcb05ac953464669c9dc2fe82c56c141eeecef18",
+        "hit": false,
+        "stored": false
+      },
+      "tuning": {
+        "key": "2a60d8cb2aff3965c16f3f3a2a4d11295ec854b15d47678ddc16350fafdc4851",
+        "hit": false,
+        "stored": false
+      }
+    },
+    "size": 256,
+    "decision": "inconclusive",
+    "reason": "No compatible cached native build. Compilation disabled.",
+    "calls": 0,
+    "items": 0,
+    "selected": "trial-02"
+  },
+  "corrupt": {
+    "cache": {
+      "native": {
+        "key": "6778150116aac186836b2c2944bd913d81e72f537fcebc97fe04211a71446441",
+        "hit": false,
+        "stored": false,
+        "warning": "unusable build: cache integrity check failed"
+      },
+      "tuning": {
+        "key": "f9ed2cdcb638ca60d185d6f6dfa61ec19efabe18a989bc3affea8ca4e1f9c034",
+        "hit": false,
+        "stored": false
+      }
+    },
+    "size": 256,
+    "decision": "inconclusive",
+    "reason": "No compatible cached native build. Compilation disabled.",
+    "calls": 0,
+    "items": 0,
+    "selected": "trial-02"
+  },
+  "retune": {
+    "cache": {
+      "native": {
+        "key": "7de35055be9d8644f1693f1d09a8b8630e6226ebbdecf1cc14e9cb33b4e4d540",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": {
+        "key": "a4f147f3be0b11e3556e508c7312a222b84a0881ad626c146d4ed04e9cd3f31d",
+        "hit": false,
+        "stored": false
+      }
+    },
+    "size": 4096,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. median runtime fell by less than 5% or increased",
+    "calls": 10,
+    "items": 38000,
+    "selected": "trial-01"
+  },
+  "veto": {
+    "cache": {
+      "native": {
+        "key": "7de35055be9d8644f1693f1d09a8b8630e6226ebbdecf1cc14e9cb33b4e4d540",
+        "hit": true,
+        "stored": false
+      },
+      "tuning": null
+    },
+    "size": 512,
+    "decision": "reject",
+    "reason": "Checkpoint comparison. candidate test failed (exit code: 1)",
+    "calls": 75,
+    "items": 38000,
+    "selected": "trial-01"
+  }
+}

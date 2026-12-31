@@ -1,0 +1,73 @@
+{
+  "archive": "rust-turbo-1.0.0-rc.1-windows-x64.zip",
+  "sha256": "5724cdb18774d76b2410145f5110844b39d510d05dd9678010ac3b43f8af7f35",
+  "target": "x86_64-pc-windows-msvc",
+  "version": "1.0.0-rc.1",
+  "python": "Python 3.12.5",
+  "workloads": {
+    "mdurl": {
+      "selection": "scalar",
+      "speedup": 3.931048318486359,
+      "prior_speedup": 4.08403217158177,
+      "output": "1885449660",
+      "snapshots": 4,
+      "fallback": "baseline"
+    },
+    "mistune": {
+      "selection": "pipeline",
+      "speedup": 2.330101749278433,
+      "prior_speedup": 2.315224828496515,
+      "output": "2938567765",
+      "snapshots": 4,
+      "fallback": "batch-trial"
+    },
+    "labels": {
+      "selection": "scalar",
+      "speedup": 2.0000875290773332,
+      "prior_speedup": 2.010248887253346,
+      "output": "70000 784 2640173691",
+      "snapshots": 4,
+      "fallback": "baseline"
+    },
+    "link-widths": {
+      "selection": "pipeline",
+      "speedup": 4.00211978155776,
+      "prior_speedup": 3.943192495033184,
+      "output": "57781770",
+      "snapshots": 4,
+      "fallback": "trial-02"
+    },
+    "markdown": {
+      "selection": "python",
+      "speedup": null,
+      "prior_speedup": null,
+      "output": "1408830446",
+      "snapshots": 1,
+      "fallback": "baseline"
+    },
+    "catalog": {
+      "selection": "batch",
+      "speedup": 19.442748787284057,
+      "prior_speedup": 19.813366397008007,
+      "output": "80000 12844 1951749523",
+      "snapshots": 3,
+      "fallback": "trial-01"
+    },
+    "deep": {
+      "selection": "pipeline",
+      "speedup": 4.032531505432575,
+      "prior_speedup": 3.931503233233782,
+      "output": "26596737",
+      "snapshots": 4,
+      "fallback": "trial-02"
+    },
+    "multi": {
+      "selection": "pipeline",
+      "speedup": 11.440573189999128,
+      "prior_speedup": 11.707600302496786,
+      "output": "782128573 3124979887",
+      "snapshots": 6,
+      "fallback": "trial-02"
+    }
+  }
+}

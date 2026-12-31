@@ -1,0 +1,36 @@
+{
+  "decision": "accept",
+  "reason": "output matched and the candidate met both performance thresholds",
+  "rounds": [
+    {
+      "pairs": [
+        {
+          "baseline_ns": 460232200,
+          "candidate_ns": 198675200
+        },
+        {
+          "baseline_ns": 459325000,
+          "candidate_ns": 207911700
+        },
+        {
+          "baseline_ns": 457936100,
+          "candidate_ns": 204603300
+        },
+        {
+          "baseline_ns": 465166400,
+          "candidate_ns": 209822100
+        },
+        {
+          "baseline_ns": 465262800,
+          "candidate_ns": 205830400
+        }
+      ],
+      "baseline_median_ns": 460232200,
+      "candidate_median_ns": 205830400,
+      "baseline_mad_percent": 0.4989003376991006,
+      "wins": 5,
+      "speedup": 2.2359777758776156,
+      "saving_percent": 55.27683634478422
+    }
+  ]
+}

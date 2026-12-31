@@ -1,0 +1,367 @@
+{
+  "turbo": "0.4.0",
+  "engine": "Rust Anything 6.5.0",
+  "platform": "Windows x64",
+  "python": "3.12.5",
+  "ports": "tests/fixtures/package_writer.py",
+  "calls": "Chunks. Each chunk uses one constructor and one run call.",
+  "workloads": [
+    {
+      "package": "mdurl 0.1.2",
+      "driver": "bench.py",
+      "stdout": "1885449660",
+      "batch": {
+        "symbol": "encode",
+        "function": "encode",
+        "size": 4096,
+        "line": 11,
+        "calls": 10,
+        "items": 38000,
+        "replayed": 1326,
+        "gate_passed": true,
+        "incremental": {
+          "decision": "reject",
+          "reason": "median runtime fell by less than 5% or increased",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 140547800,
+                  "candidate_ns": 144609100
+                },
+                {
+                  "baseline_ns": 140988200,
+                  "candidate_ns": 138437500
+                },
+                {
+                  "baseline_ns": 134483600,
+                  "candidate_ns": 139016600
+                },
+                {
+                  "baseline_ns": 137845500,
+                  "candidate_ns": 142457900
+                },
+                {
+                  "baseline_ns": 136845700,
+                  "candidate_ns": 141080900
+                }
+              ],
+              "baseline_median_ns": 137845500,
+              "candidate_median_ns": 141080900,
+              "baseline_mad_percent": 1.9603831826211229,
+              "wins": 1,
+              "speedup": 0.977067058687604,
+              "saving_percent": -2.3471205081050828
+            }
+          ]
+        },
+        "overall": null,
+        "decision": "reject",
+        "reason": "Scalar comparison. median runtime fell by less than 5% or increased",
+        "elapsed_ms": 41731
+      }
+    },
+    {
+      "package": "Mistune 3.2.1",
+      "driver": "renderer.py",
+      "stdout": "2938567765",
+      "batch": {
+        "symbol": "turbo_block_html_41bc8fc584",
+        "function": "HTMLRenderer.block_html",
+        "size": 1024,
+        "line": 13,
+        "calls": 10,
+        "items": 10000,
+        "replayed": 1277,
+        "gate_passed": true,
+        "incremental": {
+          "decision": "reject",
+          "reason": "median runtime fell by less than 5% or increased",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 349710500,
+                  "candidate_ns": 400555100
+                },
+                {
+                  "baseline_ns": 376140200,
+                  "candidate_ns": 403505100
+                },
+                {
+                  "baseline_ns": 400784100,
+                  "candidate_ns": 430465500
+                },
+                {
+                  "baseline_ns": 377652600,
+                  "candidate_ns": 406986700
+                },
+                {
+                  "baseline_ns": 352604400,
+                  "candidate_ns": 397908700
+                }
+              ],
+              "baseline_median_ns": 376140200,
+              "candidate_median_ns": 403505100,
+              "baseline_mad_percent": 6.257188144207931,
+              "wins": 0,
+              "speedup": 0.9321820219868349,
+              "saving_percent": -7.275186220457153
+            },
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 355176800,
+                  "candidate_ns": 407820500
+                },
+                {
+                  "baseline_ns": 354514100,
+                  "candidate_ns": 403614800
+                },
+                {
+                  "baseline_ns": 382288800,
+                  "candidate_ns": 419699800
+                },
+                {
+                  "baseline_ns": 386576900,
+                  "candidate_ns": 416671000
+                },
+                {
+                  "baseline_ns": 348346700,
+                  "candidate_ns": 402864500
+                }
+              ],
+              "baseline_median_ns": 355176800,
+              "candidate_median_ns": 407820500,
+              "baseline_mad_percent": 1.923014115786842,
+              "wins": 0,
+              "speedup": 0.8709145322513213,
+              "saving_percent": -14.82182957895899
+            }
+          ]
+        },
+        "overall": null,
+        "decision": "reject",
+        "reason": "Scalar comparison. median runtime fell by less than 5% or increased",
+        "elapsed_ms": 52254
+      }
+    },
+    {
+      "package": "XlsxWriter 3.2.9",
+      "driver": "bench.py",
+      "stdout": "70000 784 2640173691",
+      "batch": {
+        "symbol": "xl_pixel_width",
+        "function": "xl_pixel_width",
+        "size": 8192,
+        "line": 12,
+        "calls": 9,
+        "items": 70000,
+        "replayed": 1282,
+        "gate_passed": true,
+        "incremental": {
+          "decision": "reject",
+          "reason": "median runtime fell by less than 5% or increased",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 367380500,
+                  "candidate_ns": 360216200
+                },
+                {
+                  "baseline_ns": 354800600,
+                  "candidate_ns": 367327200
+                },
+                {
+                  "baseline_ns": 361395100,
+                  "candidate_ns": 366311200
+                },
+                {
+                  "baseline_ns": 353955100,
+                  "candidate_ns": 361014300
+                },
+                {
+                  "baseline_ns": 360320300,
+                  "candidate_ns": 359629800
+                }
+              ],
+              "baseline_median_ns": 360320300,
+              "candidate_median_ns": 361014300,
+              "baseline_mad_percent": 1.5318870460531921,
+              "wins": 2,
+              "speedup": 0.9980776384758167,
+              "saving_percent": -0.19260641157325953
+            }
+          ]
+        },
+        "overall": null,
+        "decision": "reject",
+        "reason": "Scalar comparison. median runtime fell by less than 5% or increased",
+        "elapsed_ms": 56323
+      }
+    },
+    {
+      "package": "XlsxWriter 3.2.9",
+      "driver": "catalog.py",
+      "stdout": "80000 12844 1951749523",
+      "batch": {
+        "symbol": "xl_pixel_width",
+        "function": "xl_pixel_width",
+        "size": 1024,
+        "line": 20,
+        "calls": 79,
+        "items": 80000,
+        "replayed": 1282,
+        "gate_passed": true,
+        "incremental": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 449892700,
+                  "candidate_ns": 384832000
+                },
+                {
+                  "baseline_ns": 475543800,
+                  "candidate_ns": 438933300
+                },
+                {
+                  "baseline_ns": 458381300,
+                  "candidate_ns": 394378000
+                },
+                {
+                  "baseline_ns": 442114200,
+                  "candidate_ns": 380720800
+                },
+                {
+                  "baseline_ns": 427712800,
+                  "candidate_ns": 388502500
+                }
+              ],
+              "baseline_median_ns": 449892700,
+              "candidate_median_ns": 388502500,
+              "baseline_mad_percent": 1.8868054538337697,
+              "wins": 5,
+              "speedup": 1.1580175159748007,
+              "saving_percent": 13.6455203651893
+            }
+          ]
+        },
+        "overall": {
+          "decision": "accept",
+          "reason": "output matched and the candidate met both performance thresholds",
+          "rounds": [
+            {
+              "pairs": [
+                {
+                  "baseline_ns": 7061687700,
+                  "candidate_ns": 417643900
+                },
+                {
+                  "baseline_ns": 7192427800,
+                  "candidate_ns": 397469200
+                },
+                {
+                  "baseline_ns": 7080101100,
+                  "candidate_ns": 401009300
+                },
+                {
+                  "baseline_ns": 6961742600,
+                  "candidate_ns": 390708400
+                },
+                {
+                  "baseline_ns": 7329011200,
+                  "candidate_ns": 392952000
+                }
+              ],
+              "baseline_median_ns": 7080101100,
+              "candidate_median_ns": 397469200,
+              "baseline_mad_percent": 1.5865126558715383,
+              "wins": 5,
+              "speedup": 17.812955318298876,
+              "saving_percent": 94.38610841305642
+            }
+          ]
+        },
+        "decision": "accept",
+        "reason": "Original comparison. output matched and the candidate met both performance thresholds",
+        "elapsed_ms": 95699
+      },
+      "independent_scalar_comparison": {
+        "decision": "accept",
+        "reason": "output matched and the candidate met both performance thresholds",
+        "rounds": [
+          {
+            "pairs": [
+              {
+                "baseline_ns": 451820300,
+                "candidate_ns": 376518600
+              },
+              {
+                "baseline_ns": 524913400,
+                "candidate_ns": 428151500
+              },
+              {
+                "baseline_ns": 453174400,
+                "candidate_ns": 430011800
+              },
+              {
+                "baseline_ns": 442553000,
+                "candidate_ns": 422343300
+              },
+              {
+                "baseline_ns": 442034100,
+                "candidate_ns": 391354200
+              }
+            ],
+            "baseline_median_ns": 451820300,
+            "candidate_median_ns": 422343300,
+            "baseline_mad_percent": 2.051103060221066,
+            "wins": 5,
+            "speedup": 1.0697939330397808,
+            "saving_percent": 6.5240539214373445
+          }
+        ]
+      },
+      "independent_python_comparison": {
+        "decision": "accept",
+        "reason": "output matched and the candidate met both performance thresholds",
+        "rounds": [
+          {
+            "pairs": [
+              {
+                "baseline_ns": 7030612900,
+                "candidate_ns": 379801500
+              },
+              {
+                "baseline_ns": 7378025100,
+                "candidate_ns": 400758100
+              },
+              {
+                "baseline_ns": 7097535000,
+                "candidate_ns": 370876000
+              },
+              {
+                "baseline_ns": 6969637800,
+                "candidate_ns": 386357400
+              },
+              {
+                "baseline_ns": 7059446600,
+                "candidate_ns": 374523300
+              }
+            ],
+            "baseline_median_ns": 7059446600,
+            "candidate_median_ns": 379801500,
+            "baseline_mad_percent": 0.5395380425428815,
+            "wins": 5,
+            "speedup": 18.58720041916633,
+            "saving_percent": 94.61995363772566
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Windows release checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Prepare stable Rust
+        shell: pwsh
+        run: |
+          rustup default stable
+          rustup component add rustfmt clippy
+      - name: Test and verify portable ZIP
+        shell: pwsh
+        run: ./scripts/release-windows.ps1

@@ -1,0 +1,50 @@
+{
+  "archive": "rust-turbo-1.0.0-rc.1-windows-x64.zip",
+  "sha256": "5724cdb18774d76b2410145f5110844b39d510d05dd9678010ac3b43f8af7f35",
+  "version": "1.0.0-rc.1",
+  "target": "x86_64-pc-windows-msvc",
+  "files": 19,
+  "dependencies": 38,
+  "python": "Python 3.12.5",
+  "incorrect": {
+    "decision": "reject",
+    "reason": "candidate test failed (exit code: 1)",
+    "rounds": []
+  },
+  "demo": {
+    "decision": "accept",
+    "reason": "output matched and the candidate met both performance thresholds",
+    "rounds": [
+      {
+        "pairs": [
+          {
+            "baseline_ns": 706003600,
+            "candidate_ns": 92940600
+          },
+          {
+            "baseline_ns": 660837700,
+            "candidate_ns": 95909200
+          },
+          {
+            "baseline_ns": 634088100,
+            "candidate_ns": 94481800
+          },
+          {
+            "baseline_ns": 641108400,
+            "candidate_ns": 95392000
+          },
+          {
+            "baseline_ns": 637984600,
+            "candidate_ns": 96113200
+          }
+        ],
+        "baseline_median_ns": 641108400,
+        "candidate_median_ns": 95392000,
+        "baseline_mad_percent": 1.0950254278371645,
+        "wins": 5,
+        "speedup": 6.7207774236833275,
+        "saving_percent": 85.12076896824313
+      }
+    ]
+  }
+}
